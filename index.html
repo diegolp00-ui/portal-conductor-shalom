@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Conductor | Shalom</title>
   <meta property="og:title" content="Portal Conductor | Shalom">
   <meta property="og:description" content="Directorio, Agencias Lima, CD Talleres, App Choferes, Combustible, Cierre de Caja y Manual del Conductor.">
@@ -15,708 +15,812 @@
     }
     .custom-scrollbar::-webkit-scrollbar { display: none; }
     .custom-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .ripple:active { transform: scale(0.97); }
+    .ripple:active { transform: scale(0.98); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen pb-20">
-
-  <!-- Header Superior Fijo -->
-  <header class="sticky top-0 z-40 bg-red-600 text-white shadow-md">
-    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center space-x-2.5">
-        <div class="w-9 h-9 bg-white text-red-600 rounded-xl flex items-center justify-center font-black text-xl shadow">
-          S
-        </div>
-        <div>
-          <h1 class="font-bold text-base leading-tight" id="headerTitle">Portal Conductor</h1>
-          <p class="text-xs text-red-100" id="headerSubtitle">Shalom Distribución</p>
-        </div>
-      </div>
-      <div class="flex items-center space-x-1.5">
-        <span id="liveClock" class="text-xs bg-red-700/80 font-mono px-2 py-0.5 rounded-full border border-red-500/60">--:--</span>
-        <button onclick="cambiarVista('inicio')" class="p-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white" title="Inicio">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen pb-20 lg:pb-8">
 
   <!-- ========================================== -->
-  <!-- 1. VISTA: INICIO / MENÚ PRINCIPAL          -->
+  <!-- SIDEBAR DE NAVEGACIÓN (SOLO ESCRITORIO PC) -->
   <!-- ========================================== -->
-  <section id="vista-inicio" class="tab-content active max-w-md mx-auto px-4 pt-4 space-y-3.5">
-    
-    <!-- Banner de Bienvenida -->
-    <div class="bg-gradient-to-r from-red-600 to-red-700 text-white rounded-2xl p-4 shadow-sm relative overflow-hidden">
-      <div class="relative z-10">
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Distribución y Flota</span>
-        <h2 class="text-lg font-bold mt-1">Portal Oficial del Conductor</h2>
-        <p class="text-xs text-red-100 mt-0.5">Todo lo que necesitas en ruta: contactos, agencias, taller, app, grifos y cierre de caja.</p>
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-slate-200 z-40">
+    <div class="bg-red-600 text-white px-5 py-4 flex items-center space-x-3">
+      <div class="w-10 h-10 bg-white text-red-600 rounded-xl flex items-center justify-center font-black text-xl shadow shrink-0">
+        S
       </div>
-      <div class="absolute -right-4 -bottom-6 w-24 h-24 bg-white/10 rounded-full pointer-events-none"></div>
-    </div>
-
-    <!-- Acceso Directo Manual General del Conductor -->
-    <button onclick="cambiarVista('manual')" class="w-full bg-indigo-900 hover:bg-indigo-950 text-white p-3.5 rounded-2xl shadow-sm text-left transition ripple flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-xl">
-          📘
-        </div>
-        <div>
-          <span class="text-[10px] font-bold uppercase text-indigo-200 tracking-wider">Apartado General</span>
-          <h4 class="font-bold text-sm leading-tight">Manual del Conductor</h4>
-          <p class="text-[11px] text-indigo-200 mt-0.5">Funciones, seguridad, embarque y material Drive</p>
-        </div>
-      </div>
-      <svg class="w-5 h-5 text-indigo-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-      </svg>
-    </button>
-
-    <!-- Cuadrícula de Módulos Operativos -->
-    <div>
-      <h3 class="text-xs font-bold uppercase text-slate-500 tracking-wider mb-2 px-1">Módulos Operativos</h3>
-      <div class="grid grid-cols-2 gap-2.5">
-        
-        <!-- Directorio -->
-        <button onclick="cambiarVista('directorio')" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 hover:border-red-300 text-left transition ripple flex flex-col justify-between h-28">
-          <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-lg">📞</div>
-          <div>
-            <h4 class="font-bold text-slate-900 text-sm">Directorio</h4>
-            <p class="text-[11px] text-slate-500">Rutas, Monitoreo, Taller</p>
-          </div>
-        </button>
-
-        <!-- Agencias -->
-        <button onclick="cambiarVista('agencias')" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 text-left transition ripple flex flex-col justify-between h-28">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">🏢</div>
-          <div>
-            <h4 class="font-bold text-slate-900 text-sm">Agencias Lima</h4>
-            <p class="text-[11px] text-slate-500">Por zonas + GPS directo</p>
-          </div>
-        </button>
-
-        <!-- App Shalom Choferes -->
-        <button onclick="cambiarVista('app-choferes')" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 text-left transition ripple flex flex-col justify-between h-28">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">📱</div>
-          <div>
-            <h4 class="font-bold text-slate-900 text-sm">App Choferes</h4>
-            <p class="text-[11px] text-slate-500">Paso a paso + 4 videos</p>
-          </div>
-        </button>
-
-        <!-- CD Talleres (NUEVO) -->
-        <button onclick="cambiarVista('talleres')" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 hover:border-orange-300 text-left transition ripple flex flex-col justify-between h-28">
-          <div class="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg">🔧</div>
-          <div>
-            <h4 class="font-bold text-slate-900 text-sm">CD Talleres</h4>
-            <p class="text-[11px] text-slate-500">Horarios, OT y Lavado</p>
-          </div>
-        </button>
-
-        <!-- Combustible -->
-        <button onclick="cambiarVista('combustible')" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 hover:border-amber-300 text-left transition ripple flex flex-col justify-between h-28">
-          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">⛽</div>
-          <div>
-            <h4 class="font-bold text-slate-900 text-sm">Combustible</h4>
-            <p class="text-[11px] text-slate-500">Vales + Conversor GNV</p>
-          </div>
-        </button>
-
-        <!-- Cierre de Caja -->
-        <button onclick="cambiarVista('cuadre')" class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 hover:border-emerald-300 text-left transition ripple flex flex-col justify-between h-28">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">💵</div>
-          <div>
-            <h4 class="font-bold text-slate-900 text-sm">Cierre de Caja</h4>
-            <p class="text-[11px] text-slate-500">Pasos App + Calculadora</p>
-          </div>
-        </button>
-
-      </div>
-    </div>
-
-    <!-- Alerta de Emergencia -->
-    <div class="bg-white rounded-2xl p-3 border border-red-200 shadow-sm flex items-center justify-between">
-      <div class="flex items-center space-x-2.5">
-        <div class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg">🚨</div>
-        <div>
-          <p class="text-xs font-bold text-slate-800">¿Falla mecánica o emergencia?</p>
-          <p class="text-[11px] text-slate-500">Crea tu OT y llama a Taller o Monitoreo</p>
-        </div>
-      </div>
-      <button onclick="cambiarVista('directorio')" class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl ripple">
-        Contactar
-      </button>
-    </div>
-
-    <!-- Identificador de Portal -->
-    <div class="text-center pt-1 pb-2">
-      <span class="inline-flex items-center space-x-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full text-[11px] text-slate-600 font-medium shadow-xs">
-        <span>✨</span>
-        <span>Shalom Distribución</span>
-      </span>
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 2. VISTA: MANUAL DEL CONDUCTOR (GENERAL)   -->
-  <!-- ========================================== -->
-  <section id="vista-manual" class="tab-content max-w-md mx-auto px-4 pt-3 space-y-3">
-
-    <div class="bg-indigo-900 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
       <div>
-        <span class="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded-full">Malla de Aprendizaje</span>
-        <h3 class="font-bold text-base mt-1">Manual Conductor de Distribución</h3>
-        <p class="text-xs text-indigo-200">Salida a ruta · Funciones y protocolo</p>
+        <h1 class="font-bold text-base leading-tight">Portal Conductor</h1>
+        <p class="text-xs text-red-100">Shalom Distribución</p>
       </div>
-      <span class="text-3xl">📘</span>
     </div>
 
-    <!-- Enlace a carpeta completa de Drive -->
-    <a href="https://drive.google.com/drive/folders/162YYOkyVzUGWAzM6jjA-OKrcsh674FFV?usp=sharing" target="_blank" class="block bg-white border border-indigo-200 rounded-2xl p-3 shadow-sm hover:bg-indigo-50 transition ripple">
-      <div class="flex items-center justify-between">
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Navegación</p>
+      <button onclick="cambiarVista('inicio')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition bg-red-50 text-red-600" data-nav="inicio">
+        <span class="text-lg leading-none">🏠</span><span>Inicio</span>
+      </button>
+      <button onclick="cambiarVista('manual')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 hover:bg-slate-50" data-nav="manual">
+        <span class="text-lg leading-none">📘</span><span>Manual del Conductor</span>
+      </button>
+      <button onclick="cambiarVista('directorio')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 hover:bg-slate-50" data-nav="directorio">
+        <span class="text-lg leading-none">📞</span><span>Directorio</span>
+      </button>
+      <button onclick="cambiarVista('agencias')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 hover:bg-slate-50" data-nav="agencias">
+        <span class="text-lg leading-none">🏢</span><span>Agencias Lima</span>
+      </button>
+      <button onclick="cambiarVista('app-choferes')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 hover:bg-slate-50" data-nav="app-choferes">
+        <span class="text-lg leading-none">📱</span><span>App Choferes</span>
+      </button>
+      <button onclick="cambiarVista('talleres')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 hover:bg-slate-50" data-nav="talleres">
+        <span class="text-lg leading-none">🔧</span><span>CD Talleres</span>
+      </button>
+      <button onclick="cambiarVista('combustible')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 hover:bg-slate-50" data-nav="combustible">
+        <span class="text-lg leading-none">⛽</span><span>Combustible</span>
+      </button>
+      <button onclick="cambiarVista('cuadre')" class="sidebar-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 hover:bg-slate-50" data-nav="cuadre">
+        <span class="text-lg leading-none">💵</span><span>Cierre de Caja</span>
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-slate-200 space-y-2.5">
+      <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-xs">
+        <p class="font-bold text-red-900">🚨 ¿Emergencia en ruta?</p>
+        <p class="text-[11px] text-red-700 mt-0.5">Crea tu OT y contacta a Taller o Monitoreo.</p>
+        <button onclick="cambiarVista('directorio')" class="mt-2 w-full bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 rounded-lg transition">
+          Ir al Directorio
+        </button>
+      </div>
+      <div class="text-center">
+        <span class="inline-flex items-center space-x-1.5 text-[11px] text-slate-500 font-medium">
+          <span>✨</span>
+          <span>Shalom Distribución</span>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- CONTENEDOR PRINCIPAL (ADAPTABLE A PC)      -->
+  <!-- ========================================== -->
+  <div class="lg:pl-64 min-h-screen flex flex-col">
+
+    <!-- Header Superior Fijo -->
+    <header class="sticky top-0 z-30 bg-red-600 text-white shadow-md lg:bg-white lg:text-slate-900 lg:border-b lg:border-slate-200 lg:shadow-xs">
+      <div class="max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
-          <span class="text-xl">📂</span>
+          <div class="w-9 h-9 bg-white text-red-600 rounded-xl flex items-center justify-center font-black text-xl shadow lg:hidden">
+            S
+          </div>
           <div>
-            <p class="text-xs font-bold text-indigo-900">Carpeta Drive: Material de Apoyo</p>
-            <p class="text-[11px] text-slate-500">Ver todos los PDFs y videos originales</p>
+            <h1 class="font-bold text-base lg:text-lg leading-tight" id="headerTitle">Portal Conductor</h1>
+            <p class="text-xs text-red-100 lg:text-slate-500" id="headerSubtitle">Shalom Distribución</p>
           </div>
         </div>
-        <span class="text-xs font-bold text-indigo-600">Abrir →</span>
-      </div>
-    </a>
-
-    <!-- 1. Responsabilidades -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
-      <div class="flex items-center space-x-2">
-        <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">1</span>
-        <h4 class="font-bold text-xs text-slate-900 uppercase">Control Operativo: Responsabilidades</h4>
-      </div>
-      <ul class="text-xs text-slate-600 space-y-1.5 pl-2 list-disc list-inside">
-        <li>Conducción segura, estiba y desestiba de mercadería dentro del vehículo.</li>
-        <li>Cumplir las <b>4 marcaciones del día RRHH</b> (entrada, salida, inicio de almuerzo y fin de refrigerio) en <b>App Shalom Familia</b>.</li>
-        <li>Realizar las marcaciones en <b>App Shalom Choferes</b> (Salida de Huachipa, Agencia/s escala, Agencia destino y Llegada a Huachipa).</li>
-        <li>Cumplir tiempos estimados por trayecto, uso de <b>uniforme y EPPs</b>, y protocolo de seguridad en puertas.</li>
-      </ul>
-    </div>
-
-    <!-- 2. Seguridad y Restricciones -->
-    <div class="bg-red-50 rounded-2xl p-4 shadow-sm border border-red-200 space-y-2">
-      <div class="flex items-center space-x-2">
-        <span class="w-6 h-6 rounded-lg bg-red-600 text-white font-bold text-xs flex items-center justify-center">2</span>
-        <h4 class="font-bold text-xs text-red-900 uppercase">Seguridad: Restricciones Operativas</h4>
-      </div>
-      <p class="text-[11px] italic text-red-700 font-medium">"Procura siempre tu seguridad, la del vehículo y la de la mercadería."</p>
-      <ul class="text-xs text-red-900 space-y-1.5 pl-1">
-        <li>🚫 <b>No recoger pasajeros al paso</b> (solo compañeros conductores de distribución o transporte).</li>
-        <li>🚫 <b>No detenerse</b> en paradas no autorizadas o durante mucho tiempo.</li>
-        <li>🚫 <b>No llevar paquetes en la parte delantera</b> del vehículo. Todo debe ir atrás.</li>
-        <li>🚫 <b>No detenerse para abrir los candados</b> del vehículo en ruta.</li>
-      </ul>
-    </div>
-
-    <!-- 3 a 7. Flujo Operativo de Ruta -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-      <h4 class="font-bold text-xs text-slate-900 uppercase">Secuencia Operativa en Ruta (Pasos 3 al 7)</h4>
-
-      <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
-        <p class="font-bold text-indigo-800">3. Flujo App Shalom Choferes (IDA y RET)</p>
-        <p class="text-[11px] text-slate-600 mt-1"><b>Ruta IDA (Solo se dejan paquetes):</b> 1. Salida Huachipa → 2. Llegada escala* → 3. Salida escala* → 4. Llegada agencia destino (fin de ruta).</p>
-        <p class="text-[11px] text-slate-600 mt-1"><b>Ruta RET (Se recogen paquetes):</b> 1. Salida agencia destino → 2. Llegada escala* → 3. Salida escala* → 4. Llegada a Huachipa.</p>
-      </div>
-
-      <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
-        <p class="font-bold text-slate-800">4. Embarque en Huachipa</p>
-        <ol class="text-[11px] text-slate-600 mt-1 space-y-0.5 list-decimal list-inside">
-          <li>Recoger guías y sobras en el área de paquetería.</li>
-          <li>Embarcar desde pallets en <b>Huachipa 1</b>, estibar y cerrar con los <b>2 candados</b>.</li>
-          <li>Marcar <b>inicio de ruta (IDA)</b> en la App y pasar por control de seguridad.</li>
-        </ol>
-      </div>
-
-      <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
-        <p class="font-bold text-slate-800">5. Desembarque en Agencia</p>
-        <ol class="text-[11px] text-slate-600 mt-1 space-y-0.5 list-decimal list-inside">
-          <li>Estacionar afuera de la agencia (encontrar lugar o reportar).</li>
-          <li>Marcar <b>llegada a escala (IDA)</b> en App Choferes.</li>
-          <li>Dejar paquetes o costales y marcar <b>salida de escala (IDA)</b>.</li>
-        </ol>
-      </div>
-
-      <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
-        <p class="font-bold text-slate-800">6. Embarque en Agencia (Retorno)</p>
-        <ol class="text-[11px] text-slate-600 mt-1 space-y-0.5 list-decimal list-inside">
-          <li>Estacionar afuera con apoyo de la agencia para liberar espacio.</li>
-          <li>Estibar los paquetes dentro del vehículo (almaceneros brindan soporte en el alcance).</li>
-          <li>Marcar <b>salida de escala (RET)</b> en App Choferes.</li>
-        </ol>
-      </div>
-
-      <div class="p-2.5 bg-amber-50 rounded-xl border border-amber-200 text-xs">
-        <p class="font-bold text-amber-900">7. Desembarque en Huachipa (Fin de Ruta)</p>
-        <p class="text-[11px] text-amber-800 mt-1">1. Marcar <b>llegada a Huachipa (RET)</b> en App Choferes.</p>
-        <p class="text-[11px] text-amber-900 mt-1 font-semibold">📦 Huachipa 2: se dejan paquetes PROVINCIA.<br>📦 Huachipa 1: se dejan paquetes LIMA y AÉREO.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 3. VISTA: DIRECTORIO TELEFÓNICO            -->
-  <!-- ========================================== -->
-  <section id="vista-directorio" class="tab-content max-w-md mx-auto px-4 pt-3 space-y-3">
-    <div class="relative">
-      <input 
-        type="text" 
-        id="buscadorDirectorio" 
-        placeholder="Buscar persona, cargo o número..." 
-        oninput="filtrarDirectorio()" 
-        class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2.5 shadow-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-400"
-      >
-      <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-      </svg>
-    </div>
-
-    <div class="flex space-x-2 overflow-x-auto custom-scrollbar pb-1 text-xs font-semibold">
-      <button onclick="setAreaDirectorio('TODOS')" class="tab-dir-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-red-600 text-white shadow" data-area="TODOS">Todos</button>
-      <button onclick="setAreaDirectorio('RUTAS')" class="tab-dir-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="RUTAS">🚛 Rutas</button>
-      <button onclick="setAreaDirectorio('MONITOREO')" class="tab-dir-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="MONITOREO">📍 Monitoreo</button>
-      <button onclick="setAreaDirectorio('SUPERVISION')" class="tab-dir-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="SUPERVISION">👤 Supervisión</button>
-      <button onclick="setAreaDirectorio('TALLER')" class="tab-dir-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="TALLER">🔧 Taller</button>
-    </div>
-
-    <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
-      <span id="estadoSheetDir">🔄 Conectando con base de Excel...</span>
-      <button onclick="cargarContactosDesdeSheet(true)" class="text-red-600 font-bold hover:underline">↻ Actualizar</button>
-    </div>
-    <div id="listaContactosDirectorio" class="space-y-3"></div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 4. VISTA: AGENCIAS SHALOM LIMA (POR ZONAS) -->
-  <!-- ========================================== -->
-  <section id="vista-agencias" class="tab-content max-w-md mx-auto px-4 pt-3 space-y-3">
-    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 flex items-center justify-between">
-      <div>
-        <p class="font-bold">Agencias Shalom Lima y Callao</p>
-        <p class="text-[11px] text-blue-700">Central Telefónica: <b>(01) 500-7878</b></p>
-      </div>
-      <span class="text-xl">🏢</span>
-    </div>
-
-    <div class="relative">
-      <input 
-        type="text" 
-        id="buscadorAgencias" 
-        placeholder="Buscar por distrito, sede, avenida..." 
-        oninput="filtrarAgencias()" 
-        class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2.5 shadow-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
-      >
-      <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-      </svg>
-    </div>
-
-    <div class="flex space-x-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs font-semibold">
-      <button onclick="setZonaAgencia('TODAS')" class="tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-blue-600 text-white shadow" data-zona="TODAS">Todas (<span id="countTotal">0</span>)</button>
-      <button onclick="setZonaAgencia('LIMA ESTE')" class="tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA ESTE">Lima Este</button>
-      <button onclick="setZonaAgencia('LIMA NORTE')" class="tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA NORTE">Lima Norte</button>
-      <button onclick="setZonaAgencia('LIMA SUR')" class="tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA SUR">Lima Sur</button>
-      <button onclick="setZonaAgencia('LIMA CENTRO')" class="tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA CENTRO">Lima Centro</button>
-      <button onclick="setZonaAgencia('CALLAO')" class="tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="CALLAO">Callao</button>
-      <button onclick="setZonaAgencia('LIMA PROVINCIAS')" class="tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA PROVINCIAS">Lima Provincias</button>
-    </div>
-
-    <div id="listaAgencias" class="space-y-2.5"></div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 5. VISTA: CD TALLERES (NUEVO APARTADO)     -->
-  <!-- ========================================== -->
-  <section id="vista-talleres" class="tab-content max-w-md mx-auto px-4 pt-3 space-y-3">
-
-    <!-- Horarios y Lavado -->
-    <div class="bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl p-4 shadow-sm">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded-full">Taller de Distribución</span>
-          <h3 class="font-bold text-base mt-1">CD Talleres y Orden de Trabajo</h3>
-        </div>
-        <span class="text-3xl">🔧</span>
-      </div>
-      <div class="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-        <div class="bg-white/15 p-2 rounded-xl">
-          <p class="font-bold">🕒 Atención Taller</p>
-          <p>Lun-Vie: 8:15 am – 6:00 pm</p>
-          <p class="text-orange-100 text-[10px]">(Refrig. 1:00 pm – 2:00 pm)</p>
-          <p>Sábados: 8:15 am – 2:00 pm</p>
-        </div>
-        <div class="bg-white/15 p-2 rounded-xl">
-          <p class="font-bold">🚿 Lavado Distribución</p>
-          <p>Lun a Sáb:</p>
-          <p class="font-bold text-amber-200">10:00 am – 11:00 am</p>
-          <p class="text-[10px] mt-0.5">Capacit. Vie: 1:45–2:30 pm</p>
+        <div class="flex items-center space-x-2">
+          <span id="liveClock" class="text-xs bg-red-700/80 lg:bg-slate-100 lg:text-slate-700 font-mono px-2.5 py-1 rounded-full border border-red-500/60 lg:border-slate-200">--:--</span>
+          <button onclick="cambiarVista('inicio')" class="p-1.5 lg:px-3 lg:py-1.5 rounded-lg bg-red-700 hover:bg-red-800 lg:bg-slate-100 lg:hover:bg-slate-200 text-white lg:text-slate-700 flex items-center space-x-1.5 text-xs font-semibold transition" title="Inicio">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+            <span class="hidden lg:inline">Inicio</span>
+          </button>
         </div>
       </div>
-      <div class="mt-2 bg-amber-400/25 border border-amber-300/40 rounded-xl p-2 text-[11px] font-semibold">
-        🔑 RECORDATORIO: Dejar las llaves los <b>MIÉRCOLES y SÁBADOS</b> para abastecimiento de unidades.
-      </div>
-    </div>
+    </header>
 
-    <!-- Proceso Obligatorio de Ingreso a Taller -->
-    <div class="bg-red-50 border border-red-200 rounded-2xl p-4 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <h4 class="font-bold text-xs text-red-900 uppercase">🚨 Proceso Obligatorio de Ingreso a Taller</h4>
-        <span class="text-[10px] bg-red-600 text-white px-2 py-0.5 rounded font-bold">DISPOSICIÓN</span>
-      </div>
-      <div class="space-y-2 text-xs text-red-950">
-        <div class="bg-white p-2.5 rounded-xl border border-red-100">
-          <p class="font-bold">1. Crear Orden de Trabajo (OT)</p>
-          <p class="text-[11px] text-slate-600">Cada conductor debe generar su propia OT desde AppChoferes <b>antes de ingresar</b>.</p>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl border border-red-100">
-          <p class="font-bold">2. Reportar en WhatsApp "Mantenimiento Distribución"</p>
-          <p class="text-[11px] text-slate-600">Enviar: <b>Foto + Placa + Kilometraje + Motivo</b> y esperar confirmación de <b>APROBAR</b>. <span class="text-red-600 font-semibold">(Unidad sin reporte en el grupo será retirada del taller).</span></p>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl border border-red-100">
-          <p class="font-bold">3. Acercarse al Especialista</p>
-          <p class="text-[11px] text-slate-600">Explicar el motivo al <b>Mecánico, Electricista o Carrocero</b> y reportar cuando ya te estén atendiendo.</p>
-        </div>
-        <div class="bg-red-600 text-white p-2.5 rounded-xl text-center">
-          <p class="font-bold text-xs">¡OBLIGATORIO REPORTAR TU SALIDA DE TALLER!</p>
-          <p class="text-[10px] text-red-100">Para que tu área sepa que ya estás disponible para continuar ruta.</p>
-        </div>
-      </div>
-    </div>
+    <main class="flex-1 w-full">
 
-    <!-- Paso a Paso: Crear OT en AppChoferes -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-      <h4 class="font-bold text-xs text-slate-900 uppercase">📱 Paso a Paso: Solicitud de Mantenimiento (OT)</h4>
-      <ol class="text-xs text-slate-600 space-y-2 list-decimal list-inside">
-        <li>Ingresa a <b>AppChoferes</b> con tu usuario y contraseña (DNI/CE).</li>
-        <li>En el menú principal, selecciona <b>CDTALLERES</b>.</li>
-        <li>Presiona el botón rojo <b>CREAR +</b> en la esquina superior derecha.</li>
-        <li>Completa los <b>6 campos obligatorios</b>:
-          <div class="mt-1.5 grid grid-cols-2 gap-1.5 text-[11px]">
-            <span class="bg-slate-50 p-1.5 rounded-lg border border-slate-200">1. Kilometraje actual</span>
-            <span class="bg-slate-50 p-1.5 rounded-lg border border-slate-200">2. Placa de unidad</span>
-            <span class="bg-slate-50 p-1.5 rounded-lg border border-slate-200">3. Auxilio mecánico</span>
-            <span class="bg-slate-50 p-1.5 rounded-lg border border-slate-200">4. Preventivo/Correctivo</span>
-            <span class="bg-slate-50 p-1.5 rounded-lg border border-slate-200">5. Observaciones</span>
-            <span class="bg-slate-50 p-1.5 rounded-lg border border-slate-200">6. Foto evidencia</span>
+      <!-- ========================================== -->
+      <!-- 1. VISTA: INICIO / MENÚ PRINCIPAL          -->
+      <!-- ========================================== -->
+      <section id="vista-inicio" class="tab-content active max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:py-6 space-y-4 lg:space-y-6">
+
+        <!-- Banner + Manual General -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 lg:gap-5">
+          <!-- Banner de Bienvenida -->
+          <div class="lg:col-span-2 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-2xl p-4 lg:p-6 shadow-sm relative overflow-hidden flex flex-col justify-center">
+            <div class="relative z-10">
+              <span class="text-[10px] lg:text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Distribución y Flota</span>
+              <h2 class="text-lg lg:text-2xl font-bold mt-1.5">Portal Oficial del Conductor</h2>
+              <p class="text-xs lg:text-sm text-red-100 mt-1 max-w-xl">Todo lo que necesitas en ruta: contactos, agencias, taller, app, grifos y cierre de caja.</p>
+            </div>
+            <div class="absolute -right-4 -bottom-6 w-24 h-24 lg:w-36 lg:h-36 bg-white/10 rounded-full pointer-events-none"></div>
           </div>
-        </li>
-      </ol>
-      <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
-        <div class="bg-emerald-50 border border-emerald-200 p-2 rounded-xl text-emerald-900">
-          <p class="font-bold">✅ Auxilio: SÍ</p>
-          <p class="text-[10px]">Falla en ruta que requiere asistencia técnica en el lugar.</p>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 p-2 rounded-xl text-slate-700">
-          <p class="font-bold">❌ Auxilio: NO</p>
-          <p class="text-[10px]">La unidad ingresará al taller sin requerir auxilio en ruta.</p>
-        </div>
-      </div>
-      <div class="pt-1 border-t border-slate-100">
-        <p class="text-[11px] text-slate-500"><b>Áreas disponibles:</b> Mecánica · Electricista · Muelles · Llantería · Pintura · Soldadura.</p>
-      </div>
-    </div>
 
-    <a href="https://drive.google.com/drive/folders/162YYOkyVzUGWAzM6jjA-OKrcsh674FFV?usp=sharing" target="_blank" class="block bg-orange-600 text-white text-center text-xs font-bold py-2.5 rounded-xl shadow ripple">
-      📄 Ver PDF "CD Talleres y Paso a Paso OT" en Drive
-    </a>
-  </section>
+          <!-- Acceso Directo Manual General del Conductor -->
+          <button onclick="cambiarVista('manual')" class="w-full bg-indigo-900 hover:bg-indigo-950 text-white p-3.5 lg:p-5 rounded-2xl shadow-sm text-left transition ripple flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-white/15 flex items-center justify-center text-xl lg:text-2xl shrink-0">
+                📘
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase text-indigo-200 tracking-wider">Apartado General</span>
+                <h4 class="font-bold text-sm lg:text-base leading-tight">Manual del Conductor</h4>
+                <p class="text-[11px] lg:text-xs text-indigo-200 mt-0.5">Funciones, seguridad, embarque y material Drive</p>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-indigo-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Cuadrícula de Módulos Operativos -->
+        <div>
+          <h3 class="text-xs font-bold uppercase text-slate-500 tracking-wider mb-2.5 px-1">Módulos Operativos</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3.5 lg:gap-4">
+
+            <!-- Directorio -->
+            <button onclick="cambiarVista('directorio')" class="bg-white p-3.5 lg:p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-red-300 hover:shadow-md text-left transition ripple flex flex-col justify-between h-28 lg:h-32">
+              <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-lg">📞</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Directorio</h4>
+                <p class="text-[11px] text-slate-500">Rutas, Monitoreo, Taller</p>
+              </div>
+            </button>
+
+            <!-- Agencias -->
+            <button onclick="cambiarVista('agencias')" class="bg-white p-3.5 lg:p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-md text-left transition ripple flex flex-col justify-between h-28 lg:h-32">
+              <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">🏢</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Agencias Lima</h4>
+                <p class="text-[11px] text-slate-500">Por zonas + GPS directo</p>
+              </div>
+            </button>
+
+            <!-- App Shalom Choferes -->
+            <button onclick="cambiarVista('app-choferes')" class="bg-white p-3.5 lg:p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md text-left transition ripple flex flex-col justify-between h-28 lg:h-32">
+              <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">📱</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">App Choferes</h4>
+                <p class="text-[11px] text-slate-500">Paso a paso + 4 videos</p>
+              </div>
+            </button>
+
+            <!-- CD Talleres -->
+            <button onclick="cambiarVista('talleres')" class="bg-white p-3.5 lg:p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-orange-300 hover:shadow-md text-left transition ripple flex flex-col justify-between h-28 lg:h-32">
+              <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg">🔧</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">CD Talleres</h4>
+                <p class="text-[11px] text-slate-500">Horarios, OT y Lavado</p>
+              </div>
+            </button>
+
+            <!-- Combustible -->
+            <button onclick="cambiarVista('combustible')" class="bg-white p-3.5 lg:p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-amber-300 hover:shadow-md text-left transition ripple flex flex-col justify-between h-28 lg:h-32">
+              <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">⛽</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Combustible</h4>
+                <p class="text-[11px] text-slate-500">Vales + Conversor GNV</p>
+              </div>
+            </button>
+
+            <!-- Cierre de Caja -->
+            <button onclick="cambiarVista('cuadre')" class="bg-white p-3.5 lg:p-4 rounded-2xl shadow-sm border border-slate-200 hover:border-emerald-300 hover:shadow-md text-left transition ripple flex flex-col justify-between h-28 lg:h-32">
+              <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">💵</div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Cierre de Caja</h4>
+                <p class="text-[11px] text-slate-500">Pasos App + Calculadora</p>
+              </div>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Alerta de Emergencia -->
+        <div class="bg-white rounded-2xl p-3.5 lg:p-4 border border-red-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg shrink-0">🚨</div>
+            <div>
+              <p class="text-xs lg:text-sm font-bold text-slate-800">¿Falla mecánica o emergencia?</p>
+              <p class="text-[11px] lg:text-xs text-slate-500">Crea tu OT y llama a Taller o Monitoreo</p>
+            </div>
+          </div>
+          <button onclick="cambiarVista('directorio')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl ripple shrink-0 transition">
+            Contactar
+          </button>
+        </div>
+
+        <!-- Identificador de Portal (Móvil/Tablet) -->
+        <div class="text-center pt-1 pb-2 lg:hidden">
+          <span class="inline-flex items-center space-x-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-full text-[11px] text-slate-600 font-medium shadow-xs">
+            <span>✨</span>
+            <span>Shalom Distribución</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 2. VISTA: MANUAL DEL CONDUCTOR (GENERAL)   -->
+      <!-- ========================================== -->
+      <section id="vista-manual" class="tab-content max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 lg:py-6 space-y-3.5 lg:space-y-5">
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4">
+          <div class="lg:col-span-2 bg-indigo-900 text-white rounded-2xl p-4 lg:p-5 shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded-full">Malla de Aprendizaje</span>
+              <h3 class="font-bold text-base lg:text-lg mt-1">Manual Conductor de Distribución</h3>
+              <p class="text-xs text-indigo-200">Salida a ruta · Funciones y protocolo</p>
+            </div>
+            <span class="text-3xl lg:text-4xl">📘</span>
+          </div>
+
+          <!-- Enlace a carpeta completa de Drive -->
+          <a href="https://drive.google.com/drive/folders/162YYOkyVzUGWAzM6jjA-OKrcsh674FFV?usp=sharing" target="_blank" class="bg-white border border-indigo-200 rounded-2xl p-3.5 lg:p-5 shadow-sm hover:bg-indigo-50 transition ripple flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+              <span class="text-xl lg:text-2xl">📂</span>
+              <div>
+                <p class="text-xs lg:text-sm font-bold text-indigo-900">Carpeta Drive: Material de Apoyo</p>
+                <p class="text-[11px] text-slate-500">Ver todos los PDFs y videos originales</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-indigo-600 shrink-0">Abrir →</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 lg:gap-5">
+          <!-- 1. Responsabilidades -->
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 space-y-2.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">1</span>
+              <h4 class="font-bold text-xs lg:text-sm text-slate-900 uppercase">Control Operativo: Responsabilidades</h4>
+            </div>
+            <ul class="text-xs lg:text-[13px] text-slate-600 space-y-1.5 pl-2 list-disc list-inside">
+              <li>Conducción segura, estiba y desestiba de mercadería dentro del vehículo.</li>
+              <li>Cumplir las <b>4 marcaciones del día RRHH</b> (entrada, salida, inicio de almuerzo y fin de refrigerio) en <b>App Shalom Familia</b>.</li>
+              <li>Realizar las marcaciones en <b>App Shalom Choferes</b> (Salida de Huachipa, Agencia/s escala, Agencia destino y Llegada a Huachipa).</li>
+              <li>Cumplir tiempos estimados por trayecto, uso de <b>uniforme y EPPs</b>, y protocolo de seguridad en puertas.</li>
+            </ul>
+          </div>
+
+          <!-- 2. Seguridad y Restricciones -->
+          <div class="bg-red-50 rounded-2xl p-4 lg:p-5 shadow-sm border border-red-200 space-y-2.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-6 h-6 rounded-lg bg-red-600 text-white font-bold text-xs flex items-center justify-center">2</span>
+              <h4 class="font-bold text-xs lg:text-sm text-red-900 uppercase">Seguridad: Restricciones Operativas</h4>
+            </div>
+            <p class="text-[11px] lg:text-xs italic text-red-700 font-medium">"Procura siempre tu seguridad, la del vehículo y la de la mercadería."</p>
+            <ul class="text-xs lg:text-[13px] text-red-900 space-y-1.5 pl-1">
+              <li>🚫 <b>No recoger pasajeros al paso</b> (solo compañeros conductores de distribución o transporte).</li>
+              <li>🚫 <b>No detenerse</b> en paradas no autorizadas o durante mucho tiempo.</li>
+              <li>🚫 <b>No llevar paquetes en la parte delantera</b> del vehículo. Todo debe ir atrás.</li>
+              <li>🚫 <b>No detenerse para abrir los candados</b> del vehículo en ruta.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3 a 7. Flujo Operativo de Ruta -->
+        <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 space-y-3">
+          <h4 class="font-bold text-xs lg:text-sm text-slate-900 uppercase">Secuencia Operativa en Ruta (Pasos 3 al 7)</h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
+              <p class="font-bold text-indigo-800">3. Flujo App Shalom Choferes (IDA y RET)</p>
+              <p class="text-[11px] text-slate-600 mt-1"><b>Ruta IDA (Solo se dejan paquetes):</b> 1. Salida Huachipa → 2. Llegada escala* → 3. Salida escala* → 4. Llegada agencia destino (fin de ruta).</p>
+              <p class="text-[11px] text-slate-600 mt-1"><b>Ruta RET (Se recogen paquetes):</b> 1. Salida agencia destino → 2. Llegada escala* → 3. Salida escala* → 4. Llegada a Huachipa.</p>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
+              <p class="font-bold text-slate-800">4. Embarque en Huachipa</p>
+              <ol class="text-[11px] text-slate-600 mt-1 space-y-0.5 list-decimal list-inside">
+                <li>Recoger guías y sobras en el área de paquetería.</li>
+                <li>Embarcar desde pallets en <b>Huachipa 1</b>, estibar y cerrar con los <b>2 candados</b>.</li>
+                <li>Marcar <b>inicio de ruta (IDA)</b> en la App y pasar por control de seguridad.</li>
+              </ol>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
+              <p class="font-bold text-slate-800">5. Desembarque en Agencia</p>
+              <ol class="text-[11px] text-slate-600 mt-1 space-y-0.5 list-decimal list-inside">
+                <li>Estacionar afuera de la agencia (encontrar lugar o reportar).</li>
+                <li>Marcar <b>llegada a escala (IDA)</b> en App Choferes.</li>
+                <li>Dejar paquetes o costales y marcar <b>salida de escala (IDA)</b>.</li>
+              </ol>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70 text-xs">
+              <p class="font-bold text-slate-800">6. Embarque en Agencia (Retorno)</p>
+              <ol class="text-[11px] text-slate-600 mt-1 space-y-0.5 list-decimal list-inside">
+                <li>Estacionar afuera con apoyo de la agencia para liberar espacio.</li>
+                <li>Estibar los paquetes dentro del vehículo (almaceneros brindan soporte en el alcance).</li>
+                <li>Marcar <b>salida de escala (RET)</b> en App Choferes.</li>
+              </ol>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-2 p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs">
+              <p class="font-bold text-amber-900">7. Desembarque en Huachipa (Fin de Ruta)</p>
+              <p class="text-[11px] text-amber-800 mt-1">1. Marcar <b>llegada a Huachipa (RET)</b> en App Choferes.</p>
+              <p class="text-[11px] text-amber-900 mt-1 font-semibold">📦 Huachipa 2: se dejan paquetes PROVINCIA. · 📦 Huachipa 1: se dejan paquetes LIMA y AÉREO.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 3. VISTA: DIRECTORIO TELEFÓNICO            -->
+      <!-- ========================================== -->
+      <section id="vista-directorio" class="tab-content max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 lg:py-6 space-y-3.5 lg:space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <input 
+              type="text" 
+              id="buscadorDirectorio" 
+              placeholder="Buscar persona, cargo o número..." 
+              oninput="renderizarDirectorio()" 
+              class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs lg:text-sm rounded-xl pl-9 pr-4 py-2.5 shadow-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-400"
+            >
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+
+          <div class="flex space-x-2 overflow-x-auto custom-scrollbar pb-1 md:pb-0 text-xs font-semibold">
+            <button onclick="setAreaDirectorio('TODOS')" class="tab-dir-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-red-600 text-white shadow" data-area="TODOS">Todos</button>
+            <button onclick="setAreaDirectorio('RUTAS')" class="tab-dir-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="RUTAS">🚛 Rutas</button>
+            <button onclick="setAreaDirectorio('MONITOREO')" class="tab-dir-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="MONITOREO">📍 Monitoreo</button>
+            <button onclick="setAreaDirectorio('SUPERVISION')" class="tab-dir-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="SUPERVISION">👤 Supervisión</button>
+            <button onclick="setAreaDirectorio('TALLER')" class="tab-dir-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-area="TALLER">🔧 Taller</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] lg:text-xs text-slate-500 px-1">
+          <span id="estadoSheetDir">🔄 Conectando con base de Excel...</span>
+          <button onclick="cargarContactosDesdeSheet()" class="text-red-600 font-bold hover:underline">↻ Actualizar</button>
+        </div>
+
+        <div id="listaContactosDirectorio" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 lg:gap-4"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 4. VISTA: AGENCIAS SHALOM LIMA (POR ZONAS) -->
+      <!-- ========================================== -->
+      <section id="vista-agencias" class="tab-content max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 lg:py-6 space-y-3.5 lg:space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 flex items-center justify-between">
+            <div>
+              <p class="font-bold">Agencias Shalom Lima y Callao</p>
+              <p class="text-[11px] text-blue-700">Central Telefónica: <b>(01) 500-7878</b> · <span id="countFiltered">175</span> sedes</p>
+            </div>
+            <span class="text-xl">🏢</span>
+          </div>
+
+          <div class="relative">
+            <input 
+              type="text" 
+              id="buscadorAgencias" 
+              placeholder="Buscar por distrito, sede, avenida..." 
+              oninput="renderizarAgencias()" 
+              class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs lg:text-sm rounded-xl pl-9 pr-4 py-3 shadow-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            >
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex space-x-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs font-semibold">
+          <button onclick="setZonaAgencia('TODAS')" class="tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-blue-600 text-white shadow" data-zona="TODAS">Todas (<span id="countTotal">0</span>)</button>
+          <button onclick="setZonaAgencia('LIMA ESTE')" class="tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA ESTE">Lima Este</button>
+          <button onclick="setZonaAgencia('LIMA NORTE')" class="tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA NORTE">Lima Norte</button>
+          <button onclick="setZonaAgencia('LIMA SUR')" class="tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA SUR">Lima Sur</button>
+          <button onclick="setZonaAgencia('LIMA CENTRO')" class="tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA CENTRO">Lima Centro</button>
+          <button onclick="setZonaAgencia('CALLAO')" class="tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="CALLAO">Callao</button>
+          <button onclick="setZonaAgencia('LIMA PROVINCIAS')" class="tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200" data-zona="LIMA PROVINCIAS">Lima Provincias</button>
+        </div>
+
+        <div id="listaAgencias" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 lg:gap-4"></div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 5. VISTA: CD TALLERES                      -->
+      <!-- ========================================== -->
+      <section id="vista-talleres" class="tab-content max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 lg:py-6 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
+
+          <div class="space-y-4">
+            <!-- Horarios y Lavado -->
+            <div class="bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-2xl p-4 lg:p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded-full">Taller de Distribución</span>
+                  <h3 class="font-bold text-base lg:text-lg mt-1">CD Talleres y Orden de Trabajo</h3>
+                </div>
+                <span class="text-3xl">🔧</span>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-[11px] lg:text-xs">
+                <div class="bg-white/15 p-2.5 rounded-xl">
+                  <p class="font-bold">🕒 Atención Taller</p>
+                  <p>Lun-Vie: 8:15 am – 6:00 pm</p>
+                  <p class="text-orange-100 text-[10px]">(Refrig. 1:00 pm – 2:00 pm)</p>
+                  <p>Sábados: 8:15 am – 2:00 pm</p>
+                </div>
+                <div class="bg-white/15 p-2.5 rounded-xl">
+                  <p class="font-bold">🚿 Lavado Distribución</p>
+                  <p>Lun a Sáb:</p>
+                  <p class="font-bold text-amber-200">10:00 am – 11:00 am</p>
+                  <p class="text-[10px] mt-0.5">Capacit. Vie: 1:45–2:30 pm</p>
+                </div>
+              </div>
+              <div class="mt-2.5 bg-amber-400/25 border border-amber-300/40 rounded-xl p-2.5 text-[11px] lg:text-xs font-semibold">
+                🔑 RECORDATORIO: Dejar las llaves los <b>MIÉRCOLES y SÁBADOS</b> para abastecimiento de unidades.
+              </div>
+            </div>
+
+            <!-- Proceso Obligatorio de Ingreso a Taller -->
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-4 lg:p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-xs lg:text-sm text-red-900 uppercase">🚨 Proceso Obligatorio de Ingreso a Taller</h4>
+                <span class="text-[10px] bg-red-600 text-white px-2 py-0.5 rounded font-bold">DISPOSICIÓN</span>
+              </div>
+              <div class="space-y-2 text-xs text-red-950">
+                <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                  <p class="font-bold">1. Crear Orden de Trabajo (OT)</p>
+                  <p class="text-[11px] text-slate-600">Cada conductor debe generar su propia OT desde AppChoferes <b>antes de ingresar</b>.</p>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                  <p class="font-bold">2. Reportar en WhatsApp "Mantenimiento Distribución"</p>
+                  <p class="text-[11px] text-slate-600">Enviar: <b>Foto + Placa + Kilometraje + Motivo</b> y esperar confirmación de <b>APROBAR</b>. <span class="text-red-600 font-semibold">(Unidad sin reporte en el grupo será retirada del taller).</span></p>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-red-100">
+                  <p class="font-bold">3. Acercarse al Especialista</p>
+                  <p class="text-[11px] text-slate-600">Explicar el motivo al <b>Mecánico, Electricista o Carrocero</b> y reportar cuando ya te estén atendiendo.</p>
+                </div>
+                <div class="bg-red-600 text-white p-2.5 rounded-xl text-center">
+                  <p class="font-bold text-xs">¡OBLIGATORIO REPORTAR TU SALIDA DE TALLER!</p>
+                  <p class="text-[10px] text-red-100">Para que tu área sepa que ya estás disponible para continuar ruta.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Paso a Paso: Crear OT en AppChoferes -->
+            <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 space-y-3">
+              <h4 class="font-bold text-xs lg:text-sm text-slate-900 uppercase">📱 Paso a Paso: Solicitud de Mantenimiento (OT)</h4>
+              <ol class="text-xs lg:text-[13px] text-slate-600 space-y-2 list-decimal list-inside">
+                <li>Ingresa a <b>AppChoferes</b> con tu usuario y contraseña (DNI/CE).</li>
+                <li>En el menú principal, selecciona <b>CDTALLERES</b>.</li>
+                <li>Presiona el botón rojo <b>CREAR +</b> en la esquina superior derecha.</li>
+                <li>Completa los <b>6 campos obligatorios</b>:
+                  <div class="mt-2 grid grid-cols-2 gap-1.5 text-[11px] lg:text-xs">
+                    <span class="bg-slate-50 p-2 rounded-lg border border-slate-200">1. Kilometraje actual</span>
+                    <span class="bg-slate-50 p-2 rounded-lg border border-slate-200">2. Placa de unidad</span>
+                    <span class="bg-slate-50 p-2 rounded-lg border border-slate-200">3. Auxilio mecánico</span>
+                    <span class="bg-slate-50 p-2 rounded-lg border border-slate-200">4. Preventivo/Correctivo</span>
+                    <span class="bg-slate-50 p-2 rounded-lg border border-slate-200">5. Observaciones</span>
+                    <span class="bg-slate-50 p-2 rounded-lg border border-slate-200">6. Foto evidencia</span>
+                  </div>
+                </li>
+              </ol>
+              <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl text-emerald-900">
+                  <p class="font-bold">✅ Auxilio: SÍ</p>
+                  <p class="text-[10px] mt-0.5">Falla en ruta que requiere asistencia técnica en el lugar.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-slate-700">
+                  <p class="font-bold">❌ Auxilio: NO</p>
+                  <p class="text-[10px] mt-0.5">La unidad ingresará al taller sin requerir auxilio en ruta.</p>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-100">
+                <p class="text-[11px] lg:text-xs text-slate-500"><b>Áreas disponibles:</b> Mecánica · Electricista · Muelles · Llantería · Pintura · Soldadura.</p>
+              </div>
+            </div>
+
+            <a href="https://drive.google.com/drive/folders/162YYOkyVzUGWAzM6jjA-OKrcsh674FFV?usp=sharing" target="_blank" class="block bg-orange-600 hover:bg-orange-700 text-white text-center text-xs lg:text-sm font-bold py-3 rounded-xl shadow ripple transition">
+              📄 Ver PDF "CD Talleres y Paso a Paso OT" en Drive
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 6. VISTA: APP SHALOM CHOFERES (+ 4 VIDEOS) -->
+      <!-- ========================================== -->
+      <section id="vista-app-choferes" class="tab-content max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 lg:py-6 space-y-4">
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Acceso -->
+          <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl p-4 lg:p-5 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded-full">Guía Oficial</span>
+                <h3 class="font-bold text-base lg:text-lg mt-1">App Shalom Choferes</h3>
+                <p class="text-xs text-blue-200">Registro oficial de llegadas y salidas</p>
+              </div>
+              <span class="text-3xl">📱</span>
+            </div>
+            <div class="mt-3 bg-white/10 rounded-xl p-2.5 text-xs flex items-center justify-between">
+              <div>
+                <p class="text-blue-200 text-[10px] uppercase font-bold">Credenciales de Ingreso</p>
+                <p class="font-bold">Usuario y Contraseña = tu DNI o CE</p>
+              </div>
+              <span class="bg-blue-500/40 px-2 py-1 rounded-lg text-[10px] font-bold">Programación</span>
+            </div>
+          </div>
+
+          <!-- Estados de Bloques -->
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 flex flex-col justify-center space-y-2.5">
+            <h4 class="font-bold text-xs lg:text-sm text-slate-900 uppercase">Estados de Bloques (IDA y RET)</h4>
+            <div class="grid grid-cols-3 gap-2 text-center text-[10px] lg:text-xs font-bold">
+              <div class="bg-rose-50 text-rose-700 border border-rose-200 p-2.5 rounded-xl">
+                <p>PENDIENTE</p>
+                <p class="font-normal text-[9px] lg:text-[10px] mt-0.5">Sin inicio ni fin</p>
+              </div>
+              <div class="bg-amber-50 text-amber-800 border border-amber-200 p-2.5 rounded-xl">
+                <p>EN PROCESO</p>
+                <p class="font-normal text-[9px] lg:text-[10px] mt-0.5">Falta cierre final</p>
+              </div>
+              <div class="bg-emerald-50 text-emerald-700 border border-emerald-200 p-2.5 rounded-xl">
+                <p>COMPLETADO</p>
+                <p class="font-normal text-[9px] lg:text-[10px] mt-0.5">2 cierres listos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+          <!-- Simulador Interactivo Incrustado -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-4 lg:p-5 shadow-sm border-2 border-indigo-200 space-y-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Práctica Interactiva</span>
+              <h4 class="font-bold text-sm lg:text-base text-slate-900 mt-1">🎮 Simulador App Shalom Choferes</h4>
+              <p class="text-[11px] lg:text-xs text-slate-500">Practica las marcaciones paso a paso antes de salir a ruta.</p>
+            </div>
+            <div class="flex space-x-2">
+              <a href="https://diegolp00-ui.github.io/shalom-choferes/" target="_blank" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-center text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm ripple transition">
+                🚀 Abrir Simulador
+              </a>
+              <button onclick="toggleSimulador()" id="btnToggleSim" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold py-2.5 px-3 rounded-xl ripple transition">
+                👁️ Ver aquí
+              </button>
+            </div>
+            <div id="contenedorSimulador" class="hidden pt-1">
+              <iframe src="https://diegolp00-ui.github.io/shalom-choferes/" class="w-full h-[540px] rounded-xl border border-slate-200 bg-slate-50" loading="lazy" title="Simulador App Shalom Choferes"></iframe>
+            </div>
+          </div>
+
+          <!-- Paso a Paso de los 4 Videos + Alerta Evidencia -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-xs lg:text-sm text-slate-900 uppercase">🎬 Guía Paso a Paso (Los 4 Videos)</h4>
+                <a href="https://drive.google.com/drive/folders/162YYOkyVzUGWAzM6jjA-OKrcsh674FFV?usp=sharing" target="_blank" class="text-[11px] lg:text-xs font-bold text-indigo-600 hover:underline">Ver Videos →</a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- Video 1 -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
+                  <p class="font-bold text-xs text-indigo-900">1️⃣ Salida de Huachipa (Inicio IDA)</p>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    Entra a <b>Programación</b> → ubica tu bloque <b>IDA (Pendiente)</b> → desliza a la izquierda → <b>Ingresar / Aceptar</b> → coloca el <b>kilometraje actual</b> y <b>N° Candados: 2</b> (puerta derecha y trasera) → <b>Grabar inicio de ruta</b> → 3 puntitos (arriba derecha) → <b>Hoja de ruta</b> → desliza Huachipa → Ingresar → marca <b>SALIDA</b> al cruzar puerta.
+                  </p>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
+                  <p class="font-bold text-xs text-indigo-900">2️⃣ Agencia Escala (Descarga IDA)</p>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    Entra a tu ruta <b>En proceso</b> → 3 puntitos → <b>Hoja de ruta</b> → busca la agencia donde llegaste → desliza → Ingresar → Aceptar → marca <b>LLEGADA</b> ingresando el kilometraje del tablero → espera descarga → marca <b>SALIDA</b> (sin modificar nada) y sigue a la siguiente agencia.
+                  </p>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
+                  <p class="font-bold text-xs text-indigo-900">3️⃣ Agencia Destino (Cierre IDA + Inicio RET)</p>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    Marca <b>LLEGADA</b> con kilometraje (no sale Salida por ser fin de ruta). Al descargar: <b>1er Cierre: "Confirmar cierre de escala"</b> → retrocede → verifica todo en verde → baja y actualiza <b>kilometraje final</b> → <b>2do Cierre: "Grabar final de ruta"</b>. Luego vuelve a Programación e inicia tu bloque <b>RET (Pendiente)</b> con el mismo km y 2 candados.
+                  </p>
+                </div>
+
+                <!-- Video 4 -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
+                  <p class="font-bold text-xs text-indigo-900">4️⃣ Llegada a Huachipa (Fin de Retorno)</p>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    Al llegar a Huachipa marca <b>LLEGADA</b> con kilometraje final → descarga en Huachipa 1 (Lima/Aéreo) o Huachipa 2 (Provincia) → <b>Confirmar cierre de escala</b> → retrocede → actualiza kilometraje final → <b>Grabar final de ruta</b>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alerta Evidencia -->
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 lg:p-4 text-xs text-amber-950">
+              <p class="font-bold">⚠️ Si al marcar SALIDA sale "Debe adjuntar evidencia":</p>
+              <ol class="text-[11px] lg:text-xs mt-1 space-y-0.5 list-decimal list-inside">
+                <li>Clic en <b>ADJUNTAR EVIDENCIA</b> en la parte inferior.</li>
+                <li>Toma una foto y dale <b>check</b>.</li>
+                <li>Vuelve a marcar tu <b>SALIDA</b> nuevamente.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 7. VISTA: ABASTECIMIENTO DE COMBUSTIBLE    -->
+      <!-- ========================================== -->
+      <section id="vista-combustible" class="tab-content max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 lg:py-6 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
+
+          <div class="space-y-4">
+            <!-- Regla de Oro: Demora primero -->
+            <div class="bg-red-600 text-white rounded-2xl p-4 lg:p-5 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm lg:text-base">⚠️ REGLA OBLIGATORIA EN EL APP</h3>
+                <span class="text-xl">⛽</span>
+              </div>
+              <p class="text-xs lg:text-sm text-red-100"><b>Si primero NO registras la demora, el App NO te dejará registrar ningún gasto de grifo.</b></p>
+              <div class="grid grid-cols-2 gap-2 text-[11px] lg:text-xs pt-1">
+                <div class="bg-white/15 p-2.5 rounded-xl">
+                  <p class="font-bold">1️⃣ REGISTRAR DEMORA</p>
+                  <p class="text-[10px] lg:text-[11px] text-red-100 mt-0.5">3 puntos → <b>Demora</b> → Tipo: <i>Demora de Transporte</i> → Motivo: <i>Abastecimiento grifo</i> → Terminal → Clic en <b>INICIO</b>.</p>
+                </div>
+                <div class="bg-white/15 p-2.5 rounded-xl">
+                  <p class="font-bold">2️⃣ REGISTRAR GASTO</p>
+                  <p class="text-[10px] lg:text-[11px] text-red-100 mt-0.5">3 puntos → <b>Gastos</b> → <b>GRIFO</b> → Completa los 6 datos del vale y adjunta la foto.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conversor Automático GNV / GNL a Galones -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 lg:p-5 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase bg-amber-200 text-amber-900 px-2 py-0.5 rounded">Conversor Rápido</span>
+                  <h4 class="font-bold text-sm lg:text-base text-amber-950 mt-1">GNV / GNL (M³ o Kg) → Galones</h4>
+                </div>
+                <span class="text-2xl">🧮</span>
+              </div>
+              <p class="text-[11px] lg:text-xs text-amber-800">En GNV/GNL el vale viene en M³ o Kg. Divide la cantidad entre <b>3.785</b> para registrarlo en el app:</p>
+              <div class="flex items-center space-x-2">
+                <div class="flex-1">
+                  <label class="text-[10px] lg:text-xs font-bold text-amber-900 block mb-1">Cantidad del vale (M³ / Kg):</label>
+                  <input type="number" step="0.01" id="inputM3" placeholder="Ej: 694.39" oninput="convertirGNV()" class="w-full bg-white text-slate-900 font-bold text-sm px-3 py-2.5 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl text-center min-w-[120px]">
+                  <span class="text-[9px] text-amber-300 uppercase font-bold block">Galones App</span>
+                  <span class="text-base lg:text-lg font-black text-emerald-400" id="resultadoGalones">0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- 6 Datos obligatorios del Vale -->
+            <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 space-y-3">
+              <h4 class="font-bold text-xs lg:text-sm text-slate-900 uppercase">📋 6 Datos del Vale que debes registrar</h4>
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-700">
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">✅ <b>N° Documento</b> (sin ceros iniciales)</div>
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">✅ <b>RUC Proveedor</b> (del grifo)</div>
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">✅ <b>Galones</b> (Diesel directo / GNV ÷ 3.785)</div>
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">✅ <b>Monto Total (S/)</b> (costo/gal automático)</div>
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">✅ <b>Kilometraje</b> actual</div>
+                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">✅ <b>Foto clara</b> del comprobante</div>
+              </div>
+              <div class="bg-slate-100 rounded-xl p-3 text-[11px] lg:text-xs text-slate-700">
+                <p><b>Facturación Shalom:</b> SHALOM EMPRESARIAL S.A.C. · RUC: <b>20512528458</b></p>
+                <p class="mt-1 text-[10px] lg:text-[11px] text-slate-500"><b>Proveedores frecuentes:</b> Coesti (20127765279) · Corp. L&C Hnos (20607175811) · Arkano Trading (20605400231) · Eva Energy (20604756031) · Grifos Espinoza (20100111838).</p>
+              </div>
+            </div>
+
+            <a href="https://canva.link/n5eeihi3sk9ok8s" target="_blank" class="block bg-amber-600 hover:bg-amber-700 text-white text-center text-xs lg:text-sm font-bold py-3 rounded-xl shadow ripple transition">
+              📊 Ver Presentación Oficial de Combustible (Canva)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 8. VISTA: CIERRE DE CAJA (PROVINCIA)       -->
+      <!-- ========================================== -->
+      <section id="vista-cuadre" class="tab-content max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 lg:py-6 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
+
+          <div class="space-y-4">
+            <!-- Aviso de Alcance: Lima Provincia -->
+            <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-3.5 lg:p-4 text-xs text-blue-950 flex items-start space-x-2.5 shadow-xs">
+              <span class="text-xl shrink-0">📍</span>
+              <div>
+                <p class="font-bold text-blue-900">Exclusivo para viajes a Lima Provincia</p>
+                <p class="text-[11px] lg:text-xs text-blue-800 mt-0.5">Este apartado aplica únicamente para conductores que han realizado algún viaje a una <b>Agencia de Lima Provincia</b> (Barranca, Cañete, Huaral, Huacho, Chancay, Mala, Oyón, etc.).</p>
+              </div>
+            </div>
+
+            <!-- Alerta Crítica de Bloqueo -->
+            <div class="bg-red-600 text-white rounded-2xl p-4 lg:p-5 shadow-sm space-y-2">
+              <div class="flex items-center space-x-2">
+                <span class="text-xl">🚨</span>
+                <h3 class="font-bold text-sm lg:text-base">¡CIERRE DE CAJA OBLIGATORIO!</h3>
+              </div>
+              <p class="text-xs text-red-100">Si no cierras tu caja en el app al finalizar la ruta, el sistema te bloqueará con el error: <i>"No puede iniciar una ruta hasta cerrar caja de su última ruta"</i>.</p>
+              <p class="text-[11px] lg:text-xs bg-white/15 p-2.5 rounded-xl mt-1">
+                • Con tesorería: cierra caja en el app al liquidar mostrando evidencia.<br>
+                • Fuera de horario de tesorería: <b>igual debes cerrar caja en el app obligatoriamente.</b>
+              </p>
+            </div>
+
+            <!-- 5 Pasos para Cerrar Caja en el App -->
+            <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 space-y-2.5">
+              <h4 class="font-bold text-xs lg:text-sm text-slate-900 uppercase">📱 Paso a Paso en App Shalom Choferes</h4>
+              <ol class="text-xs lg:text-[13px] text-slate-600 space-y-1.5 list-decimal list-inside">
+                <li>Ingresa a <b>GASTOS</b> y toca el ícono de <b>lista</b> (esquina superior derecha).</li>
+                <li>En la <b>Lista de gastos</b>, toca los <b>3 puntos</b> arriba a la derecha.</li>
+                <li>Selecciona <b>Cierre de Gastos</b>, verifica el resumen y elige la <b>Sucursal/Terminal</b> donde liquidarás (ej. Huachipa, México).</li>
+                <li>Ingresa tu <b>contraseña (DNI)</b> en Chofer 1 o Chofer 2 según corresponda y presiona <b>Aceptar</b>.</li>
+                <li>Te saldrá <b>"Cierre de caja registrado con éxito"</b> → clic en <b>OK</b>.</li>
+              </ol>
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-[11px] lg:text-xs text-blue-900 mt-2">
+                <b>🧪 Registro de Úrea:</b> Menú 3 puntos → Gastos → <b>UREA</b> → Contado/Crédito, Tipo doc (FA), Fecha, Serie, N° Doc, LT Urea, Costo, Terminal y Proveedor.
+              </div>
+              <a href="https://canva.link/o5t6rary6701089" target="_blank" class="block mt-2 bg-slate-800 hover:bg-slate-900 text-white text-center text-xs font-bold py-2.5 rounded-xl ripple transition">
+                📊 Ver Presentación Oficial Cierre de Caja (Canva)
+              </a>
+            </div>
+          </div>
+
+          <!-- Calculadora Rápida de Rendición -->
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-200 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-xs lg:text-sm text-emerald-800 uppercase">🧮 Calculadora Rápida de Viáticos</h4>
+              <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">Apoyo</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Monto Entregado (Fondo / Viático):</label>
+              <div class="relative">
+                <span class="absolute left-3 top-2.5 text-xs font-bold text-slate-400">S/</span>
+                <input type="number" id="montoFondo" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-slate-900 text-sm font-bold pl-8 pr-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <span class="text-[11px] text-slate-500 block mb-0.5">Peajes:</span>
+                <input type="number" id="gastoPeajes" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs lg:text-sm py-2 px-2.5 rounded-xl border border-slate-200">
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-500 block mb-0.5">Grifo / Úrea:</span>
+                <input type="number" id="gastoCombustible" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs lg:text-sm py-2 px-2.5 rounded-xl border border-slate-200">
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-500 block mb-0.5">Viáticos / Lavado:</span>
+                <input type="number" id="gastoCochera" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs lg:text-sm py-2 px-2.5 rounded-xl border border-slate-200">
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-500 block mb-0.5">Parchado / Otros:</span>
+                <input type="number" id="gastoOtros" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs lg:text-sm py-2 px-2.5 rounded-xl border border-slate-200">
+              </div>
+            </div>
+
+            <input type="text" id="cuadreRuta" placeholder="Ruta / Placa (Ej: Lima - Huancayo / B7X-890)" class="w-full bg-slate-50 text-xs lg:text-sm py-2.5 px-3 rounded-xl border border-slate-200">
+
+            <div class="p-3.5 bg-slate-900 text-white rounded-xl space-y-1 text-xs lg:text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Total Gastado:</span>
+                <span class="font-bold text-red-400" id="txtTotalGastado">S/ 0.00</span>
+              </div>
+              <div class="flex justify-between pt-1.5 border-t border-slate-800 text-sm lg:text-base">
+                <span class="font-bold">Vuelto / Saldo:</span>
+                <span class="font-black text-emerald-400" id="txtSaldo">S/ 0.00</span>
+              </div>
+            </div>
+
+            <button onclick="enviarCuadreWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs lg:text-sm font-bold py-3 rounded-xl flex items-center justify-center space-x-2 shadow ripple transition">
+              <span>📲 Enviar Resumen por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
   <!-- ========================================== -->
-  <!-- 6. VISTA: APP SHALOM CHOFERES (+ 4 VIDEOS) -->
+  <!-- BARRA DE NAVEGACIÓN INFERIOR (SOLO MÓVIL)  -->
   <!-- ========================================== -->
-  <section id="vista-app-choferes" class="tab-content max-w-md mx-auto px-4 pt-3 space-y-3">
-    
-    <!-- Acceso -->
-    <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl p-4 shadow-sm">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase bg-white/20 px-2 py-0.5 rounded-full">Guía Oficial</span>
-          <h3 class="font-bold text-base mt-1">App Shalom Choferes</h3>
-          <p class="text-xs text-blue-200">Registro oficial de llegadas y salidas</p>
-        </div>
-        <span class="text-3xl">📱</span>
-      </div>
-      <div class="mt-3 bg-white/10 rounded-xl p-2.5 text-xs flex items-center justify-between">
-        <div>
-          <p class="text-blue-200 text-[10px] uppercase font-bold">Credenciales de Ingreso</p>
-          <p class="font-bold">Usuario y Contraseña = tu DNI o CE</p>
-        </div>
-        <span class="bg-blue-500/40 px-2 py-1 rounded-lg text-[10px] font-bold">Programación</span>
-      </div>
-    </div>
-
-    <!-- Simulador Interactivo Incrustado -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-indigo-200 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Práctica Interactiva</span>
-          <h4 class="font-bold text-sm text-slate-900 mt-1">🎮 Simulador App Shalom Choferes</h4>
-          <p class="text-[11px] text-slate-500">Practica las marcaciones paso a paso antes de salir a ruta.</p>
-        </div>
-      </div>
-      <div class="flex space-x-2">
-        <a href="https://diegolp00-ui.github.io/shalom-choferes/" target="_blank" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-center text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm ripple">
-          🚀 Abrir Simulador
-        </a>
-        <button onclick="toggleSimulador()" id="btnToggleSim" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold py-2.5 px-3 rounded-xl ripple">
-          👁️ Ver aquí
-        </button>
-      </div>
-      <div id="contenedorSimulador" class="hidden pt-1">
-        <iframe src="https://diegolp00-ui.github.io/shalom-choferes/" class="w-full h-[540px] rounded-xl border border-slate-200 bg-slate-50" loading="lazy" title="Simulador App Shalom Choferes"></iframe>
-      </div>
-    </div>
-
-    <!-- Estados de Bloques -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
-      <h4 class="font-bold text-xs text-slate-900 uppercase">Estados de Bloques (IDA y RET)</h4>
-      <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold">
-        <div class="bg-rose-50 text-rose-700 border border-rose-200 p-2 rounded-xl">
-          <p>PENDIENTE</p>
-          <p class="font-normal text-[9px] mt-0.5">Sin inicio ni fin</p>
-        </div>
-        <div class="bg-amber-50 text-amber-800 border border-amber-200 p-2 rounded-xl">
-          <p>EN PROCESO</p>
-          <p class="font-normal text-[9px] mt-0.5">Falta cierre final</p>
-        </div>
-        <div class="bg-emerald-50 text-emerald-700 border border-emerald-200 p-2 rounded-xl">
-          <p>COMPLETADO</p>
-          <p class="font-normal text-[9px] mt-0.5">2 cierres listos</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Paso a Paso de los 4 Videos -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-      <div class="flex items-center justify-between">
-        <h4 class="font-bold text-xs text-slate-900 uppercase">🎬 Guía Paso a Paso (Los 4 Videos)</h4>
-        <a href="https://drive.google.com/drive/folders/162YYOkyVzUGWAzM6jjA-OKrcsh674FFV?usp=sharing" target="_blank" class="text-[11px] font-bold text-indigo-600">Ver Videos →</a>
-      </div>
-
-      <!-- Video 1 -->
-      <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
-        <p class="font-bold text-xs text-indigo-900">1️⃣ Salida de Huachipa (Inicio IDA)</p>
-        <p class="text-[11px] text-slate-600 leading-relaxed">
-          Entra a <b>Programación</b> → ubica tu bloque <b>IDA (Pendiente)</b> → desliza a la izquierda → <b>Ingresar / Aceptar</b> → coloca el <b>kilometraje actual</b> y <b>N° Candados: 2</b> (puerta derecha y trasera) → <b>Grabar inicio de ruta</b> → 3 puntitos (arriba derecha) → <b>Hoja de ruta</b> → desliza Huachipa → Ingresar → marca <b>SALIDA</b> al cruzar puerta.
-        </p>
-      </div>
-
-      <!-- Video 2 -->
-      <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
-        <p class="font-bold text-xs text-indigo-900">2️⃣ Agencia Escala (Descarga IDA)</p>
-        <p class="text-[11px] text-slate-600 leading-relaxed">
-          Entra a tu ruta <b>En proceso</b> → 3 puntitos → <b>Hoja de ruta</b> → busca la agencia donde llegaste → desliza → Ingresar → Aceptar → marca <b>LLEGADA</b> ingresando el kilometraje del tablero → espera descarga → marca <b>SALIDA</b> (sin modificar nada) y sigue a la siguiente agencia.
-        </p>
-      </div>
-
-      <!-- Video 3 -->
-      <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
-        <p class="font-bold text-xs text-indigo-900">3️⃣ Agencia Destino (Cierre IDA + Inicio RET)</p>
-        <p class="text-[11px] text-slate-600 leading-relaxed">
-          Marca <b>LLEGADA</b> con kilometraje (no sale Salida por ser fin de ruta). Al descargar: <b>1er Cierre: "Confirmar cierre de escala"</b> → retrocede → verifica todo en verde → baja y actualiza <b>kilometraje final</b> → <b>2do Cierre: "Grabar final de ruta"</b>. Luego vuelve a Programación e inicia tu bloque <b>RET (Pendiente)</b> con el mismo km y 2 candados.
-        </p>
-      </div>
-
-      <!-- Video 4 -->
-      <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
-        <p class="font-bold text-xs text-indigo-900">4️⃣ Llegada a Huachipa (Fin de Retorno)</p>
-        <p class="text-[11px] text-slate-600 leading-relaxed">
-          Al llegar a Huachipa marca <b>LLEGADA</b> con kilometraje final → descarga en Huachipa 1 (Lima/Aéreo) o Huachipa 2 (Provincia) → <b>Confirmar cierre de escala</b> → retrocede → actualiza kilometraje final → <b>Grabar final de ruta</b>.
-        </p>
-      </div>
-    </div>
-
-    <!-- Alerta Evidencia -->
-    <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-950">
-      <p class="font-bold">⚠️ Si al marcar SALIDA sale "Debe adjuntar evidencia":</p>
-      <ol class="text-[11px] mt-1 space-y-0.5 list-decimal list-inside">
-        <li>Clic en <b>ADJUNTAR EVIDENCIA</b> en la parte inferior.</li>
-        <li>Toma una foto y dale <b>check</b>.</li>
-        <li>Vuelve a marcar tu <b>SALIDA</b> nuevamente.</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 7. VISTA: ABASTECIMIENTO DE COMBUSTIBLE    -->
-  <!-- ========================================== -->
-  <section id="vista-combustible" class="tab-content max-w-md mx-auto px-4 pt-3 space-y-3">
-    
-    <!-- Regla de Oro: Demora primero -->
-    <div class="bg-red-600 text-white rounded-2xl p-4 shadow-sm space-y-2">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-sm">⚠️ REGLA OBLIGATORIA EN EL APP</h3>
-        <span class="text-xl">⛽</span>
-      </div>
-      <p class="text-xs text-red-100"><b>Si primero NO registras la demora, el App NO te dejará registrar ningún gasto de grifo.</b></p>
-      <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
-        <div class="bg-white/15 p-2 rounded-xl">
-          <p class="font-bold">1️⃣ REGISTRAR DEMORA</p>
-          <p class="text-[10px] text-red-100 mt-0.5">3 puntos → <b>Demora</b> → Tipo: <i>Demora de Transporte</i> → Motivo: <i>Abastecimiento grifo</i> → Terminal → Clic en <b>INICIO</b>.</p>
-        </div>
-        <div class="bg-white/15 p-2 rounded-xl">
-          <p class="font-bold">2️⃣ REGISTRAR GASTO</p>
-          <p class="text-[10px] text-red-100 mt-0.5">3 puntos → <b>Gastos</b> → <b>GRIFO</b> → Completa los 6 datos del vale y adjunta la foto.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Conversor Automático GNV / GNL a Galones -->
-    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm space-y-2.5">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-bold uppercase bg-amber-200 text-amber-900 px-2 py-0.5 rounded">Conversor Rápido</span>
-          <h4 class="font-bold text-sm text-amber-950 mt-1">GNV / GNL (M³ o Kg) → Galones</h4>
-        </div>
-        <span class="text-2xl">🧮</span>
-      </div>
-      <p class="text-[11px] text-amber-800">En GNV/GNL el vale viene en M³ o Kg. Divide la cantidad entre <b>3.785</b> para registrarlo en el app:</p>
-      <div class="flex items-center space-x-2">
-        <div class="flex-1">
-          <label class="text-[10px] font-bold text-amber-900 block mb-0.5">Cantidad del vale (M³ / Kg):</label>
-          <input type="number" step="0.01" id="inputM3" placeholder="Ej: 694.39" oninput="convertirGNV()" class="w-full bg-white text-slate-900 font-bold text-sm px-3 py-2 rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
-        </div>
-        <div class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-center min-w-[110px]">
-          <span class="text-[9px] text-amber-300 uppercase font-bold block">Galones App</span>
-          <span class="text-base font-black text-emerald-400" id="resultadoGalones">0.00</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6 Datos obligatorios del Vale -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-      <h4 class="font-bold text-xs text-slate-900 uppercase">📋 6 Datos del Vale que debes registrar</h4>
-      <div class="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
-        <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">✅ <b>N° Documento</b> (sin ceros iniciales)</div>
-        <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">✅ <b>RUC Proveedor</b> (del grifo)</div>
-        <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">✅ <b>Galones</b> (Diesel directo / GNV ÷ 3.785)</div>
-        <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">✅ <b>Monto Total (S/)</b> (costo/gal automático)</div>
-        <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">✅ <b>Kilometraje</b> actual</div>
-        <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">✅ <b>Foto clara</b> del comprobante</div>
-      </div>
-      <div class="bg-slate-100 rounded-xl p-2.5 text-[11px] text-slate-700">
-        <p><b>Facturación Shalom:</b> SHALOM EMPRESARIAL S.A.C. · RUC: <b>20512528458</b></p>
-        <p class="mt-1 text-[10px] text-slate-500"><b>Proveedores frecuentes:</b> Coesti (20127765279) · Corp. L&C Hnos (20607175811) · Arkano Trading (20605400231) · Eva Energy (20604756031) · Grifos Espinoza (20100111838).</p>
-      </div>
-    </div>
-
-    <a href="https://canva.link/n5eeihi3sk9ok8s" target="_blank" class="block bg-amber-600 hover:bg-amber-700 text-white text-center text-xs font-bold py-2.5 rounded-xl shadow ripple">
-      📊 Ver Presentación Oficial de Combustible (Canva)
-    </a>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 8. VISTA: CIERRE DE CAJA (PROVINCIA)       -->
-  <!-- ========================================== -->
-  <section id="vista-cuadre" class="tab-content max-w-md mx-auto px-4 pt-3 space-y-3">
-
-    <!-- Aviso de Alcance: Lima Provincia -->
-    <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-3.5 text-xs text-blue-950 flex items-start space-x-2.5 shadow-xs">
-      <span class="text-xl shrink-0">📍</span>
-      <div>
-        <p class="font-bold text-blue-900">Exclusivo para viajes a Lima Provincia</p>
-        <p class="text-[11px] text-blue-800 mt-0.5">Este apartado aplica únicamente para conductores que han realizado algún viaje a una <b>Agencia de Lima Provincia</b> (Barranca, Cañete, Huaral, Huacho, Chancay, Mala, Oyón, etc.).</p>
-      </div>
-    </div>
-    
-    <!-- Alerta Crítica de Bloqueo -->
-    <div class="bg-red-600 text-white rounded-2xl p-4 shadow-sm space-y-1.5">
-      <div class="flex items-center space-x-2">
-        <span class="text-xl">🚨</span>
-        <h3 class="font-bold text-sm">¡CIERRE DE CAJA OBLIGATORIO!</h3>
-      </div>
-      <p class="text-xs text-red-100">Si no cierras tu caja en el app al finalizar la ruta, el sistema te bloqueará con el error: <i>"No puede iniciar una ruta hasta cerrar caja de su última ruta"</i>.</p>
-      <p class="text-[11px] bg-white/15 p-2 rounded-xl mt-1">
-        • Con tesorería: cierra caja en el app al liquidar mostrando evidencia.<br>
-        • Fuera de horario de tesorería: <b>igual debes cerrar caja en el app obligatoriamente.</b>
-      </p>
-    </div>
-
-    <!-- 5 Pasos para Cerrar Caja en el App -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
-      <h4 class="font-bold text-xs text-slate-900 uppercase">📱 Paso a Paso en App Shalom Choferes</h4>
-      <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">
-        <li>Ingresa a <b>GASTOS</b> y toca el ícono de <b>lista</b> (esquina superior derecha).</li>
-        <li>En la <b>Lista de gastos</b>, toca los <b>3 puntos</b> arriba a la derecha.</li>
-        <li>Selecciona <b>Cierre de Gastos</b>, verifica el resumen y elige la <b>Sucursal/Terminal</b> donde liquidarás (ej. Huachipa, México).</li>
-        <li>Ingresa tu <b>contraseña (DNI)</b> en Chofer 1 o Chofer 2 según corresponda y presiona <b>Aceptar</b>.</li>
-        <li>Te saldrá <b>"Cierre de caja registrado con éxito"</b> → clic en <b>OK</b>.</li>
-      </ol>
-      <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-[11px] text-blue-900 mt-2">
-        <b>🧪 Registro de Úrea:</b> Menú 3 puntos → Gastos → <b>UREA</b> → Contado/Crédito, Tipo doc (FA), Fecha, Serie, N° Doc, LT Urea, Costo, Terminal y Proveedor.
-      </div>
-      <a href="https://canva.link/o5t6rary6701089" target="_blank" class="block mt-2 bg-slate-800 text-white text-center text-xs font-bold py-2 rounded-xl ripple">
-        📊 Ver Presentación Oficial Cierre de Caja (Canva)
-      </a>
-    </div>
-
-    <!-- Calculadora Rápida de Rendición -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-      <div class="flex items-center justify-between">
-        <h4 class="font-bold text-xs text-emerald-800 uppercase">🧮 Calculadora Rápida de Viáticos</h4>
-        <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">Apoyo</span>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Monto Entregado (Fondo / Viático):</label>
-        <div class="relative">
-          <span class="absolute left-3 top-2.5 text-xs font-bold text-slate-400">S/</span>
-          <input type="number" id="montoFondo" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-slate-900 text-sm font-bold pl-8 pr-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-400">
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <span class="text-[11px] text-slate-500 block mb-0.5">Peajes:</span>
-          <input type="number" id="gastoPeajes" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs py-2 px-2.5 rounded-xl border border-slate-200">
-        </div>
-        <div>
-          <span class="text-[11px] text-slate-500 block mb-0.5">Grifo / Úrea:</span>
-          <input type="number" id="gastoCombustible" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs py-2 px-2.5 rounded-xl border border-slate-200">
-        </div>
-        <div>
-          <span class="text-[11px] text-slate-500 block mb-0.5">Viáticos / Lavado:</span>
-          <input type="number" id="gastoCochera" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs py-2 px-2.5 rounded-xl border border-slate-200">
-        </div>
-        <div>
-          <span class="text-[11px] text-slate-500 block mb-0.5">Parchado / Otros:</span>
-          <input type="number" id="gastoOtros" placeholder="0.00" oninput="calcularCuadre()" class="w-full bg-slate-50 text-xs py-2 px-2.5 rounded-xl border border-slate-200">
-        </div>
-      </div>
-
-      <input type="text" id="cuadreRuta" placeholder="Ruta / Placa (Ej: Lima - Huancayo / B7X-890)" class="w-full bg-slate-50 text-xs py-2 px-2.5 rounded-xl border border-slate-200">
-
-      <div class="p-3 bg-slate-900 text-white rounded-xl space-y-1 text-xs">
-        <div class="flex justify-between">
-          <span class="text-slate-400">Total Gastado:</span>
-          <span class="font-bold text-red-400" id="txtTotalGastado">S/ 0.00</span>
-        </div>
-        <div class="flex justify-between pt-1 border-t border-slate-800 text-sm">
-          <span class="font-bold">Vuelto / Saldo:</span>
-          <span class="font-black text-emerald-400" id="txtSaldo">S/ 0.00</span>
-        </div>
-      </div>
-
-      <button onclick="enviarCuadreWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center space-x-2 shadow ripple">
-        <span>📲 Enviar Resumen por WhatsApp</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- BARRA DE NAVEGACIÓN INFERIOR (TAB BAR)     -->
-  <!-- ========================================== -->
-  <nav class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 shadow-lg">
-    <div class="max-w-md mx-auto px-0.5 grid grid-cols-6 py-1.5 text-[9.5px] font-semibold">
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 shadow-lg">
+    <div class="max-w-md md:max-w-2xl mx-auto px-0.5 grid grid-cols-6 py-1.5 text-[9.5px] font-semibold">
       <button onclick="cambiarVista('inicio')" class="nav-btn flex flex-col items-center justify-center py-1 text-red-600" data-nav="inicio">
         <span class="text-base leading-none mb-0.5">🏠</span><span class="leading-tight">Inicio</span>
       </button>
@@ -767,7 +871,7 @@
       return 'SUPERVISION';
     }
 
-    async function cargarContactosDesdeSheet(manual = false) {
+    async function cargarContactosDesdeSheet() {
       const estado = document.getElementById('estadoSheetDir');
       if (estado) estado.innerText = '🔄 Actualizando desde Excel...';
       try {
@@ -821,7 +925,7 @@
       }
     }
 
-    // 2. Base Oficial Completa de 175 Agencias Shalom en Lima y Callao (shalom.com.pe/agencias)
+    // 2. Base Oficial Completa de 175 Agencias Shalom en Lima y Callao
     const agenciasLima = [{"zona":"LIMA CENTRO","sede":"Malvinas - Jr. Ricardo Treneman","dir":"Jr. Ricardo Treneman N° 920","ref":"Dentro Del Local Farenet","tamano":"Mediana","pro":false,"queryMaps":"Shalom Malvinas - Jr. Ricardo Treneman, Jr. Ricardo Treneman N° 920"},{"zona":"LIMA CENTRO","sede":"Malvinas - Jr. Garcia Villón","dir":"Jr. Presbítero García Villon Nro. 560 Cercado Lima - Lima","ref":"A La Altura De La Cdra. 5 De Av. Oscar R. Benavides (ex Av. Colonial), En Medio De Las Av. Guillermo Dansey Y Av. Oscar R. Benavides","tamano":"Micro","pro":false,"queryMaps":"Shalom Malvinas - Jr. Garcia Villón, Jr. Presbítero García Villon Nro. 560 Cercado Lima - Lima"},{"zona":"LIMA CENTRO","sede":"Lima Av Tingo María","dir":"Av. Tingo María N°1252-a - Cercado De Lima - Lima","ref":"A Media Cdra. Del Cruce Con Jr. Gral. Orbegoso","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Lima Av Tingo María, Av. Tingo María N°1252-a - Cercado De Lima - Lima"},{"zona":"LIMA CENTRO","sede":"Av Nicolas Dueñas Cdra. 5","dir":"Av. Nicolas Dueñas 584 Mz. C Lt. 4 – Aahh Primero De Setiembre, Cercado De Lima – Lima - Lima","ref":"A Media Cdra. Del Cruce Con Jr. Pedro Garezon","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Nicolas Dueñas Cdra. 5, Av. Nicolas Dueñas 584 Mz. C Lt. 4 – Aahh Primero De Setiembre, Cercado De Lima – Lima - Lima"},{"zona":"LIMA NORTE","sede":"Ancon","dir":"Carretera Serpentín De Pasamayo mz. G Lt. 3 Sublt. B - Asoc. De Prop. Casa Huerta Ind. Pecuarias San Pedro Zona 4, Ancón - Lima-lima","ref":"A 1 Cdra. Del Ovalo De Ancón","tamano":"Micro","pro":false,"queryMaps":"Shalom Ancon, Carretera Serpentín De Pasamayo mz. G Lt. 3 Sublt. B - Asoc. De Prop. Casa Huerta Ind. Pecuarias San Pedro Zona 4, Ancón - Lima-lima"},{"zona":"LIMA ESTE","sede":"Huaycan Entrada","dir":"Ctra. Central Km. 17.5 mz. I Lt. 1 Praderas De Pariachi","ref":"Misma Ctra. Central A Una Cdra. Del Paradero El Lavadero Y Dos Cdras. Del Grifo El Negro","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Huaycan Entrada, Ctra. Central Km. 17.5 mz. I Lt. 1 Praderas De Pariachi"},{"zona":"LIMA ESTE","sede":"Av Marco Puente","dir":"Av. Marco Puente Llanos 309, Mz. A, Lt. 03","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Marco Puente, Av. Marco Puente Llanos 309, Mz. A, Lt. 03"},{"zona":"LIMA ESTE","sede":"Puente Santa Anita","dir":"Av. Nicolás Ayllón N° 3080 - Ate Vitarte","ref":"","tamano":"Micro","pro":false,"queryMaps":"Shalom Puente Santa Anita, Av. Nicolás Ayllón N° 3080 - Ate Vitarte"},{"zona":"LIMA ESTE","sede":"Huaycan Av Jose C Mariategui","dir":"Av. José Carlos Mariátegui Z. E Lt. 23 Ucv 5 (zona Comercio) - Pueblo Joven \"proyecto Especial Huaycán\" Ate Vitarte - Lima","ref":"A Dos Cdras. Del Cruce Con Av. 15 De Julio","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Huaycan Av Jose C Mariategui, Av. José Carlos Mariátegui Z. E Lt. 23 Ucv 5 (zona Comercio) - Pueblo Joven \"proyecto Especial Huaycán\" Ate Vitarte - Lima"},{"zona":"LIMA ESTE","sede":"Los Sauces","dir":"Av. Santa Rosa N°773 Manzana “a” Lote 6 Urb Los Sauces - Ate -","ref":"Cruce Con La Av Separadora Industrial","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Los Sauces, Av. Santa Rosa N°773 Manzana “a” Lote 6 Urb Los Sauces - Ate -"},{"zona":"LIMA ESTE","sede":"Santa Clara","dir":"Av. Pedro Ruíz Gallo Mz. H Lt. 3. Asoc. Viv. Villa San Luis, Santa Clara - Ate Vitarte - Limaref: Entre El Real Plaza Y La Utp Santa Clara","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Santa Clara, Av. Pedro Ruíz Gallo Mz. H Lt. 3. Asoc. Viv. Villa San Luis, Santa Clara - Ate Vitarte - Limaref: Entre El Real Plaza Y La Utp Santa Clara"},{"zona":"LIMA ESTE","sede":"Av Esperanza","dir":"Av. Esperanza Mz. K Lt. 06 Las Americas - Ate Vitarte - Lima","ref":"Pasando Mercado Raucana","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Esperanza, Av. Esperanza Mz. K Lt. 06 Las Americas - Ate Vitarte - Lima"},{"zona":"LIMA ESTE","sede":"Av El Sol","dir":"Av. El Sol Mz. S Lt. 2 Zona 03 - Asoc. Parque Industrial El Asesor, Sector 010 Zona 03 - Ate","ref":"A Una Cuadra Y Media De La Carretera Central","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av El Sol, Av. El Sol Mz. S Lt. 2 Zona 03 - Asoc. Parque Industrial El Asesor, Sector 010 Zona 03 - Ate"},{"zona":"LIMA ESTE","sede":"Huaycan El Descanso","dir":"Av. Jose Carlos Mariategui Mza. B Lte 06, Residencial Pariachi Sec. 031 Zon. 05, Ate - Lima - Lima","ref":"Cruce Con La Av. Los Incas","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Huaycan El Descanso, Av. Jose Carlos Mariategui Mza. B Lte 06, Residencial Pariachi Sec. 031 Zon. 05, Ate - Lima - Lima"},{"zona":"LIMA ESTE","sede":"Urb Santa Elvira","dir":"Av. Ferrocarril Mz. C Lt. 19 Parcela 3, Urb. Santa Elvira Sec. 018 zona 3","ref":"a Media Cdra. Del Cruce Con Av. De La Cultura","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Urb Santa Elvira, Av. Ferrocarril Mz. C Lt. 19 Parcela 3, Urb. Santa Elvira Sec. 018 zona 3"},{"zona":"LIMA ESTE","sede":"Huaycan Av Horacio Zevallos","dir":"Av. Horacio Zeballos Mz. V Lt. 12 Prog. Viv. Residencial Pariachi (sec. 031) Zona 5, Ate - Lima - Lima","ref":"Frente Al Circuito De Manejo Garcilaso De La Vega","tamano":"Mediana","pro":false,"queryMaps":"Shalom Huaycan Av Horacio Zevallos, Av. Horacio Zeballos Mz. V Lt. 12 Prog. Viv. Residencial Pariachi (sec. 031) Zona 5, Ate - Lima - Lima"},{"zona":"LIMA ESTE","sede":"Av Los Virreyes - Ate","dir":"Av. Los Virreyes Mz. A Lt. 21 Urb. Tilda Sec. 010 Zn. 03","ref":"a 2 Cdras. Del Innova Schools De Ate Vitarte","tamano":"Micro","pro":false,"queryMaps":"Shalom Av Los Virreyes - Ate, Av. Los Virreyes Mz. A Lt. 21 Urb. Tilda Sec. 010 Zn. 03"},{"zona":"LIMA CENTRO","sede":"Av Venezuela","dir":"Av. Venezuela 1670 - Breña","ref":"Al Costado Del Policlínico De Breña","tamano":"Micro","pro":false,"queryMaps":"Shalom Av Venezuela, Av. Venezuela 1670 - Breña"},{"zona":"LIMA CENTRO","sede":"Jr. Huaraz - Breña","dir":"Jr. Huaraz 1633, Breña -lima","ref":"En Medio Del Cruce De Jr. Gral Orbegoso Y Jr. Centenario Con Jr. Huaraz","tamano":"Micro","pro":false,"queryMaps":"Shalom Jr. Huaraz - Breña, Jr. Huaraz 1633, Breña -lima"},{"zona":"LIMA NORTE","sede":"Carabayllo Establo","dir":"Av. Tupac Amaru N? 441 - 443, Mz. O2 Lt. 35","ref":"Paradero Establo, A Una Cuadra De La Urb. Santa Isabel","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Carabayllo Establo, Av. Tupac Amaru N? 441 - 443, Mz. O2 Lt. 35"},{"zona":"LIMA NORTE","sede":"Tungasuca","dir":"Av. Trapiche Mz. P Lt. 48, Urb. Tungasuca","ref":"Aux. Av. Chimpu Ocllo Con Aux. Chillón Trapiche, A 1 Cuadra Del Mercado Qatuna","tamano":"Micro","pro":false,"queryMaps":"Shalom Tungasuca, Av. Trapiche Mz. P Lt. 48, Urb. Tungasuca"},{"zona":"LIMA ESTE","sede":"Av Tupac Amaru Km. 19","dir":"Jr. Los Sauces Mz. E Lote 9 Del Aa. Hh. Villa Manuel Escorza","ref":"Entre Prolongacion Av. Primavera Y Jr. Los Sauces Altura De Av. Tupac Amaru Km. 19","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av Tupac Amaru Km. 19, Jr. Los Sauces Mz. E Lote 9 Del Aa. Hh. Villa Manuel Escorza"},{"zona":"LIMA NORTE","sede":"Av. Tupac Amaru Km. 23.5","dir":"Av. Túpac Amaru Km. 23.5 - Carabayllo","ref":"Frente A La Iglesia De Mormones - A Una Cdra. Del Último Paradero Del Rápido","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Tupac Amaru Km. 23.5, Av. Túpac Amaru Km. 23.5 - Carabayllo"},{"zona":"LIMA NORTE","sede":"Av Jose Saco Rojas","dir":"Av. José Saco Rojas Mz. A Lt. 15 Programa De Vivienda El Pino, San Antonio - Carabayllo","ref":"Frente Al Chifa Hong Fu Y A 3 Cuadras Del Gran Mercado El Pino","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Jose Saco Rojas, Av. José Saco Rojas Mz. A Lt. 15 Programa De Vivienda El Pino, San Antonio - Carabayllo"},{"zona":"LIMA NORTE","sede":"Santo Domingo","dir":"Av. A Mz. l2 Lt. 20 Urb. Santo domingo – vi etapa Carabayllo - Lima","ref":"En El Cruce De Las Av. Chillon Trapiche Y av. Camino Real","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Santo Domingo, Av. A Mz. l2 Lt. 20 Urb. Santo domingo – vi etapa Carabayllo - Lima"},{"zona":"LIMA NORTE","sede":"El Progreso Km 22","dir":"Av. Tupac Amaru 3493 – P.j. El Progreso (parte Baja) Mz. K Lt. 11b Zona Ii, carabayllo - Lima","ref":"A Una Cdra. Del Cruce Con La Av. Manuel Prado","tamano":"Pequeña","pro":false,"queryMaps":"Shalom El Progreso Km 22, Av. Tupac Amaru 3493 – P.j. El Progreso (parte Baja) Mz. K Lt. 11b Zona Ii, carabayllo - Lima"},{"zona":"LIMA SUR","sede":"Chorrillos Co","dir":"Av. Santa Anita N.° 580, Chorrillos - Lima","ref":"Al Costado Del Mercado Santa Anita, Cruce Con San Genaro","tamano":"Grande / Co","pro":false,"queryMaps":"Shalom Chorrillos Co, Av. Santa Anita N.° 580, Chorrillos - Lima"},{"zona":"LIMA SUR","sede":"Chorrillos Los Faisanes","dir":"Av. Los Faisanes 420","ref":"Al Costado De La Tienda John Holden","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Chorrillos Los Faisanes, Av. Los Faisanes 420"},{"zona":"LIMA SUR","sede":"Las Delicias De Villa","dir":"Av. 12 De Octubre Mz. A - 03, Lt. 02, Urb. Aria - Las Delicias De Villa","ref":"A Dos Cuadras De La Av. Defensores Del Morro (ex Av. Huaylas)","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Las Delicias De Villa, Av. 12 De Octubre Mz. A - 03, Lt. 02, Urb. Aria - Las Delicias De Villa"},{"zona":"LIMA PROVINCIAS","sede":"Cieneguilla Km. 14.5","dir":"Av. Arterial Huarochiri d Mz. B Lt. 19, Asoc. De Viviendas Las Cumbres De Cieneguilla, Lima","ref":"Al Costado De La Tienda Mass","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Cieneguilla Km. 14.5, Av. Arterial Huarochiri d Mz. B Lt. 19, Asoc. De Viviendas Las Cumbres De Cieneguilla, Lima"},{"zona":"LIMA NORTE","sede":"Av Univ. Retablo","dir":"Av. Universitaria N° 7241","ref":"Ex Boulevard De Retablo / A 2 Cdras Del Metro De Belaunde","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av Univ. Retablo, Av. Universitaria N° 7241"},{"zona":"LIMA NORTE","sede":"Av. Trapiche","dir":"Av. Trapiche 886 A 16 2p 2 - Urb. Pinar","ref":"Frente Al Complejo Deportivo Walon","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Trapiche, Av. Trapiche 886 A 16 2p 2 - Urb. Pinar"},{"zona":"LIMA NORTE","sede":"Año Nuevo","dir":"Av. Tupac Amaru N° 7837- 7839 Mz. C Lt. 010 Urb. Popular San Juan bautista I Etapa, Comas - Lima","ref":"A Una Cdra. De La Entrada De Collique","tamano":"Mediana","pro":false,"queryMaps":"Shalom Año Nuevo, Av. Tupac Amaru N° 7837- 7839 Mz. C Lt. 010 Urb. Popular San Juan bautista I Etapa, Comas - Lima"},{"zona":"LIMA NORTE","sede":"Av. Univ. Parque Sinchi Roca","dir":"Av. Universitaria Norte Mzn. Q1 Lte. 030 Urb. Primavera,comas-lima - Lima","ref":"A Media Cdra. Del Ingreso Al Parque Zona Sinchi Roca","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Univ. Parque Sinchi Roca, Av. Universitaria Norte Mzn. Q1 Lte. 030 Urb. Primavera,comas-lima - Lima"},{"zona":"LIMA NORTE","sede":"Urb. Repartición","dir":"Av. Tupac Amaru 3184 Urb. Reparticion, Comas - Lima - Lima","ref":"A Media Cdra. De Av. Victor Andres Belaunde Y/o Frente A Dollarcity","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Urb. Repartición, Av. Tupac Amaru 3184 Urb. Reparticion, Comas - Lima - Lima"},{"zona":"LIMA CENTRO","sede":"Puente Nuevo","dir":"Av 1° De Mayo 3071 - Urb Huancayo","ref":"Frente Al Grifo Repsol","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Puente Nuevo, Av 1° De Mayo 3071 - Urb Huancayo"},{"zona":"LIMA ESTE","sede":"Jiron Ancash","dir":"Jr. Ancash Mz. B Lt. 11 Aahh Ancieta Alta, El Agustino - Lima - Lima","ref":"frente Al Ingreso De Agustino Plaza","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Jiron Ancash, Jr. Ancash Mz. B Lt. 11 Aahh Ancieta Alta, El Agustino - Lima - Lima"},{"zona":"LIMA NORTE","sede":"La Cincuenta","dir":"Av. Tupac Amaru N° 4708 - 4710","ref":"A Una Cdra. Del Paradero Estación Naranjal","tamano":"Micro","pro":false,"queryMaps":"Shalom La Cincuenta, Av. Tupac Amaru N° 4708 - 4710"},{"zona":"LIMA CENTRO","sede":"Plaza Norte S. Express","dir":"Av. Gerardo Unger Nro. 6917 Int. Lb 19","ref":"","tamano":"Micro","pro":false,"queryMaps":"Shalom Plaza Norte S. Express, Av. Gerardo Unger Nro. 6917 Int. Lb 19"},{"zona":"LIMA CENTRO","sede":"Plaza Norte Entregas","dir":"Av. Gerardo Unger Nro. 6917 Int. Lb 19","ref":"","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Plaza Norte Entregas, Av. Gerardo Unger Nro. 6917 Int. Lb 19"},{"zona":"LIMA NORTE","sede":"Calle A Con Av Industrial","dir":"Calle A, Mz. D Lt. 26 Urbanización Panamericana (primer Piso) Independencia - Lima - Lima","ref":"A 1 Cdra. Del Cruce Con Av. Industrial (lateral De Megaplaza)","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Calle A Con Av Industrial, Calle A, Mz. D Lt. 26 Urbanización Panamericana (primer Piso) Independencia - Lima - Lima"},{"zona":"LIMA CENTRO","sede":"Jesus Maria","dir":"Av. Mariscal Luzuriaga 584-586 Jesús María - Lima","ref":"A Cuadra Y Media Del Parque San José, Paralelo A La Av. Mello Franco","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Jesus Maria, Av. Mariscal Luzuriaga 584-586 Jesús María - Lima"},{"zona":"LIMA ESTE","sede":"Av La Fontana","dir":"Av La Fontana 440 - La Molina (cc La Rotonda Ii Local 1018)","ref":"","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av La Fontana, Av La Fontana 440 - La Molina (cc La Rotonda Ii Local 1018)"},{"zona":"LIMA ESTE","sede":"Los Fresnos","dir":"Av. Los Fresnos 1305 Tienda 2 - Urb. Portada Del Sol I Etapa - La Molina - Lima","ref":"A 3 Cdras. Del Óvalo De Los Cóndores","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Los Fresnos, Av. Los Fresnos 1305 Tienda 2 - Urb. Portada Del Sol I Etapa - La Molina - Lima"},{"zona":"LIMA ESTE","sede":"Av. La Molina Cdra. 35","dir":"Av. La Molina (exav. La Universidad) #3551 Tda -7 Mz. H Sublote 1c, Urb. El Sol De La Molina I Etapa La Molina - Lima","ref":"A Media Cdra. Del Cruce Con Av. El Sol","tamano":"Micro","pro":false,"queryMaps":"Shalom Av. La Molina Cdra. 35, Av. La Molina (exav. La Universidad) #3551 Tda -7 Mz. H Sublote 1c, Urb. El Sol De La Molina I Etapa La Molina - Lima"},{"zona":"LIMA ESTE","sede":"Av Flora Tristan","dir":"Av. Flora Tristán N° 885, urb. Santa Patricia Iii Etapa, La Molina - Lima","ref":"a Media Cdra. De Molisalud","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Flora Tristan, Av. Flora Tristán N° 885, urb. Santa Patricia Iii Etapa, La Molina - Lima"},{"zona":"LIMA ESTE","sede":"Av Alameda Del Corregidor","dir":"Av. Alameda Del Corregidor Mz. U Lt. 19 Ui 1 - Urb La Capilla, La Molina - Lima - Lima","ref":"A 2 Cdras. Del Cruce Con Alameda De Los Cóndores","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Alameda Del Corregidor, Av. Alameda Del Corregidor Mz. U Lt. 19 Ui 1 - Urb La Capilla, La Molina - Lima - Lima"},{"zona":"LIMA CENTRO","sede":"Av Mexico Co","dir":"Av. Mexico 1125, La Victoria - Lima","ref":"","tamano":"Terminal","pro":false,"queryMaps":"Shalom Av Mexico Co, Av. Mexico 1125, La Victoria - Lima"},{"zona":"LIMA CENTRO","sede":"Jr. Luna Pizarro","dir":"Jr. Luna Pizarro N° 701 - La Victoria","ref":"Esquina Hipólito Unanue","tamano":"Solo Envíos","pro":false,"queryMaps":"Shalom Jr. Luna Pizarro, Jr. Luna Pizarro N° 701 - La Victoria"},{"zona":"LIMA CENTRO","sede":"Jr. Raymondi","dir":"Jr. Antonio Raymondi Nro. 113","ref":"","tamano":"Terminal","pro":false,"queryMaps":"Shalom Jr. Raymondi, Jr. Antonio Raymondi Nro. 113"},{"zona":"LIMA CENTRO","sede":"Av. Canada","dir":"Av. Canadá 1603","ref":"Entre Av. Canadá Con Av. Aviación","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av. Canada, Av. Canadá 1603"},{"zona":"LIMA CENTRO","sede":"Jr Casanova Con Petit Thouars","dir":"Jr. domingo casanova N°318 Lince - Lima","ref":"Cruce Con Petit Thouars","tamano":"Micro","pro":false,"queryMaps":"Shalom Jr Casanova Con Petit Thouars, Jr. domingo casanova N°318 Lince - Lima"},{"zona":"LIMA CENTRO","sede":"Av Jose Leal Cdra 6","dir":"Av. Coronel José Leal 648, Urb. Fundo Lobatón, Lince - Lince","ref":"Paralela A La Cdra. 6 De La Av. Canevaro","tamano":"Micro","pro":false,"queryMaps":"Shalom Av Jose Leal Cdra 6, Av. Coronel José Leal 648, Urb. Fundo Lobatón, Lince - Lince"},{"zona":"LIMA NORTE","sede":"Av. Las Palmeras","dir":"Av. Las Palmeras N° 5236 Urb. Villa Norte - Los Olivos","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Las Palmeras, Av. Las Palmeras N° 5236 Urb. Villa Norte - Los Olivos"},{"zona":"LIMA ESTE","sede":"Pro","dir":"Av. Los Próceres Mz. Pp2 Lt.21, Urb. Puertas De Pro - Los Olivos","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Pro, Av. Los Próceres Mz. Pp2 Lt.21, Urb. Puertas De Pro - Los Olivos"},{"zona":"LIMA NORTE","sede":"Av. Angelica Gamarra","dir":"Av. Angelica Gamarra De Leon Valverde N° 621 Urb El Trebol, Los Olivos - Lima","ref":"A La Altura Del Kfc / Cruce Con Av. Alfa","tamano":"Micro","pro":false,"queryMaps":"Shalom Av. Angelica Gamarra, Av. Angelica Gamarra De Leon Valverde N° 621 Urb El Trebol, Los Olivos - Lima"},{"zona":"LIMA ESTE","sede":"Av Huandoy Con Marañon","dir":"Av. Próceres, Mz. 3, Lt. 23 A.h. Laura Caller - Los Olivos","ref":"Cruce Entre Av. Huandoy Y Marañón","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Huandoy Con Marañon, Av. Próceres, Mz. 3, Lt. 23 A.h. Laura Caller - Los Olivos"},{"zona":"CALLAO","sede":"Av. Dos De Octubre","dir":"Av. 2 De Octubre Mz. H Lt. 2 - Los Olivos - Pro","ref":"Av. 2 De Octubre Con Av. Canta Callao, Al Costado Del Centro De Salud Pro","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Dos De Octubre, Av. 2 De Octubre Mz. H Lt. 2 - Los Olivos - Pro"},{"zona":"LIMA NORTE","sede":"Av. Carlos Izaguirre Cdra. 14","dir":"Calle David Alva Manzana H Lote 4 Urb. Cajabamba Los Olivos - Lima","ref":"Entre La Av. Carlos Izaguirre Con La Av. Universitaria (frente Al Colegio Pamer)","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av. Carlos Izaguirre Cdra. 14, Calle David Alva Manzana H Lote 4 Urb. Cajabamba Los Olivos - Lima"},{"zona":"LIMA NORTE","sede":"Av. Los Platinos","dir":"Av. Los Platinos N°. 259, Mz. A - Lt. 17, Urb. Lotización Industrial Infantas Los Olivos - Lima","ref":"A Dos Cdras. Y Media De La Av. Alfredo Mendiola Y/o Panamericana Norte (altura Del Paradero Caseta)","tamano":"Grande / Co","pro":false,"queryMaps":"Shalom Av. Los Platinos, Av. Los Platinos N°. 259, Mz. A - Lt. 17, Urb. Lotización Industrial Infantas Los Olivos - Lima"},{"zona":"LIMA NORTE","sede":"Av Huandoy Con Av Central","dir":"Av. Huandoy Mza. 72 Lte. 54 P.j. P.m.v. “confraternidad” - Aahh. Enrique Milla Ochoa Los Olivos - Lima","ref":"A Una Cdra. Del Cruce Con Av. Central","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Huandoy Con Av Central, Av. Huandoy Mza. 72 Lte. 54 P.j. P.m.v. “confraternidad” - Aahh. Enrique Milla Ochoa Los Olivos - Lima"},{"zona":"LIMA NORTE","sede":"Segunda De Pro","dir":"Av. Alfredo Mendiola 8161 Urb. Pro, Los Olivos - Lima - Lima","ref":"A Una Cdra. Del Colegio José maría Arguedas","tamano":"Terminal","pro":false,"queryMaps":"Shalom Segunda De Pro, Av. Alfredo Mendiola 8161 Urb. Pro, Los Olivos - Lima - Lima"},{"zona":"LIMA ESTE","sede":"Chosica","dir":"El Sol 124 (parque Echenique) Lurigancho - Chosica","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Chosica, El Sol 124 (parque Echenique) Lurigancho - Chosica"},{"zona":"LIMA ESTE","sede":"Santa María De Huachipa","dir":"Av. Circunvalación Mz. A Lt. 1 - D C - P Santa María De Huachipa - Lurigancho - Chosica","ref":"Entre La Av. Circunvalación Y La Av. Huachipa","tamano":"Mediana","pro":false,"queryMaps":"Shalom Santa María De Huachipa, Av. Circunvalación Mz. A Lt. 1 - D C - P Santa María De Huachipa - Lurigancho - Chosica"},{"zona":"LIMA ESTE","sede":"Av Las Torres","dir":"Av. Las Torres Sub. Lt. 18a - 1d, Fundo Huachipa, Parcela Media, Lurigancho - Lima - Lima","ref":"Al Frente Del Cruce Con Av. media Luna","tamano":"Micro","pro":false,"queryMaps":"Shalom Av Las Torres, Av. Las Torres Sub. Lt. 18a - 1d, Fundo Huachipa, Parcela Media, Lurigancho - Lima - Lima"},{"zona":"LIMA SUR","sede":"Nuevo Lurin","dir":"Av. Antigua Panamericana Sur Km 37 Mz C Lt 17 - Fundo Las Salinas - Referencia A Cuadra Y Media Del Mercado Virgen De Las Mercedes.","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Nuevo Lurin, Av. Antigua Panamericana Sur Km 37 Mz C Lt 17 - Fundo Las Salinas - Referencia A Cuadra Y Media Del Mercado Virgen De Las Mercedes."},{"zona":"LIMA SUR","sede":"Puente Lurin","dir":"Antigua Panamericana Sur, lote 2, Mz. B, Primer Piso Lurín - Lima","ref":"A Cdra. Y Media Del Cruce Con Av. Santa Cruz","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Puente Lurin, Antigua Panamericana Sur, lote 2, Mz. B, Primer Piso Lurín - Lima"},{"zona":"LIMA CENTRO","sede":"Magdalena Del Mar","dir":"Jr. Ayacucho N° 756","ref":"A Una Cdra. Del Mercado Modelo De Magdalesy A 3 Cdras. De La Iglesia Cúpula De Sucre","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Magdalena Del Mar, Jr. Ayacucho N° 756"},{"zona":"LIMA CENTRO","sede":"Av. La Marina","dir":"Av. La Marina 1640 -","ref":"A Una Cuadra Del Centro Comercial Plaza San Miguel","tamano":"Micro","pro":false,"queryMaps":"Shalom Av. La Marina, Av. La Marina 1640 -"},{"zona":"LIMA CENTRO","sede":"Av Bolivar","dir":"Av. Bolivar 1097, Pueblo Libre - Lima","ref":"A Media Cdra. Del Cruce av. Gral. José maría Egusquiza","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Bolivar, Av. Bolivar 1097, Pueblo Libre - Lima"},{"zona":"LIMA SUR","sede":"La Curva De Manchay","dir":"Av. Prolongación De La Av. La Molina Mz. E Lote 21. Ah Paul Poblet Lind, Pachacamac - Lima","ref":"A Media Cdra. De Mi Banco","tamano":"Pequeña","pro":false,"queryMaps":"Shalom La Curva De Manchay, Av. Prolongación De La Av. La Molina Mz. E Lote 21. Ah Paul Poblet Lind, Pachacamac - Lima"},{"zona":"LIMA SUR","sede":"Manchay Tres Marias","dir":"Av. Victor Malasquez mz. B11 Sub-lote 06-a - aahh Centro Poblado Rural Los Huertos De Manchay Sector B Pachacamac - Lima","ref":"A Media Cdra. Del Paradero","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Manchay Tres Marias, Av. Victor Malasquez mz. B11 Sub-lote 06-a - aahh Centro Poblado Rural Los Huertos De Manchay Sector B Pachacamac - Lima"},{"zona":"LIMA SUR","sede":"Av Manuel Valle","dir":"Av. Manuel Valle Sub - Lote 2 - 1, Número De Parcela J, Proyecto Huertos De Pachacamac, Valle Lurín - Pachacamac - Lima","ref":"Frente Al Estudio De Canal 4 (america Televisión)","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Manuel Valle, Av. Manuel Valle Sub - Lote 2 - 1, Número De Parcela J, Proyecto Huertos De Pachacamac, Valle Lurín - Pachacamac - Lima"},{"zona":"LIMA ESTE","sede":"El Retamal","dir":"Av. Victor Malasquez Mz. B Lt. 16 – Asociación De Vivienda “el Sol De San Fernando” Zona 5 – Quebrada De Manchay","ref":"A 2 cdras. Del Cruce Con Av. Unión","tamano":"Mediana","pro":false,"queryMaps":"Shalom El Retamal, Av. Victor Malasquez Mz. B Lt. 16 – Asociación De Vivienda “el Sol De San Fernando” Zona 5 – Quebrada De Manchay"},{"zona":"LIMA CENTRO","sede":"Puente Arica","dir":"Panamericana Norte Km 32.5 , A 1/2 Cuadra Del Puente Arica - Al Costado Del Grifo Repsol","ref":"","tamano":"Mediana","pro":false,"queryMaps":"Shalom Puente Arica, Panamericana Norte Km 32.5 , A 1/2 Cuadra Del Puente Arica - Al Costado Del Grifo Repsol"},{"zona":"LIMA NORTE","sede":"Zapallal","dir":"Av. Ancón 678","ref":"A La Espalda Del Precio Uno De Fundicion","tamano":"Mediana","pro":false,"queryMaps":"Shalom Zapallal, Av. Ancón 678"},{"zona":"LIMA NORTE","sede":"Av. San Lorenzo","dir":"Av. San Lorenzo mz C Lt 20 - adp Virgen De Copacabana, Puente Piedra - Lima. Ref, A Media Cuadra Del Parque Virgen De Copacabana","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. San Lorenzo, Av. San Lorenzo mz C Lt 20 - adp Virgen De Copacabana, Puente Piedra - Lima. Ref, A Media Cuadra Del Parque Virgen De Copacabana"},{"zona":"LIMA NORTE","sede":"Ovalo Puente Piedra","dir":"Av. Miguel Grauâ mz. A Lt. 07 Y 08 Urb. San Martin De Porres, Cercado Puente Piedra - Lima","ref":"Espaldas De Tottus De Puente Piedra","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Ovalo Puente Piedra, Av. Miguel Grauâ mz. A Lt. 07 Y 08 Urb. San Martin De Porres, Cercado Puente Piedra - Lima"},{"zona":"LIMA NORTE","sede":"Av Buenos Aires","dir":"Av. Buenos Aires Mz. D, Sub-lote 188e1 Asociación De Pobladoresmicaela Bastidas, Puente Piedra - Lima - Lima","ref":"A 2 Cdras. De La Demuna De Puente Piedra","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Buenos Aires, Av. Buenos Aires Mz. D, Sub-lote 188e1 Asociación De Pobladoresmicaela Bastidas, Puente Piedra - Lima - Lima"},{"zona":"LIMA SUR","sede":"Punta Hermosa","dir":"Av. Garcia Rada Mz.b Lt.04, Aahh Asociacion De vivienda Y Desarrollo Integral Nueva Generacion, Punta hermosa - Lima","ref":"A Una Cdra. Del Paradero Peatonal De Punta Hermosa","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Punta Hermosa, Av. Garcia Rada Mz.b Lt.04, Aahh Asociacion De vivienda Y Desarrollo Integral Nueva Generacion, Punta hermosa - Lima"},{"zona":"LIMA CENTRO","sede":"Rimac Av. Amancaes","dir":"Av. Amancaes Nro. 644 Urb. Ciudad Y Campo - Rimac","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Rimac Av. Amancaes, Av. Amancaes Nro. 644 Urb. Ciudad Y Campo - Rimac"},{"zona":"LIMA CENTRO","sede":"Rimac Guardia Republicana Cdra. 9","dir":"Sección Inmobiliaria N°2 – Primer Piso Lt. 11 De La Mz. 2, Urb. Villacampa Rimac","ref":"A Una Cdra. Del Cruce Con Av. Felipe Arancibia","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Rimac Guardia Republicana Cdra. 9, Sección Inmobiliaria N°2 – Primer Piso Lt. 11 De La Mz. 2, Urb. Villacampa Rimac"},{"zona":"LIMA CENTRO","sede":"Aviacion 2819","dir":"Av. Aviación 2819, Urb. San Borja Sur","ref":"Al Frente De Bembos","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Aviacion 2819, Av. Aviación 2819, Urb. San Borja Sur"},{"zona":"LIMA CENTRO","sede":"Av. Angamos","dir":"Av. Angamos Este 2521 (ex Av. Primavera) - Conjunto Habitacional Limatambo - San Borja.","ref":"Cerca Al Cruce De Av. Angamos Este Con Av. Principal","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av. Angamos, Av. Angamos Este 2521 (ex Av. Primavera) - Conjunto Habitacional Limatambo - San Borja."},{"zona":"LIMA ESTE","sede":"Av Santa Rosa Urb Los Alamos","dir":"Av. Santa Rosa Mz. D1 Lote 1 Urb. Los Alamos 2da Etapa - Referencia Altura De La Cuadra 13 Del Paradero Canto Grande","ref":"","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av Santa Rosa Urb Los Alamos, Av. Santa Rosa Mz. D1 Lote 1 Urb. Los Alamos 2da Etapa - Referencia Altura De La Cuadra 13 Del Paradero Canto Grande"},{"zona":"LIMA ESTE","sede":"Av. 13 De Enero","dir":"Av. 13 De Enero Nº2057, Urb. San Hilarión","ref":"Cerca A La Estación Los Postes","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. 13 De Enero, Av. 13 De Enero Nº2057, Urb. San Hilarión"},{"zona":"LIMA CENTRO","sede":"Cruz de Motupe","dir":"Av. Fernando Wiesse Mz. Q Lote 1 Aa.hh. Cruz De Motupe","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Cruz de Motupe, Av. Fernando Wiesse Mz. Q Lote 1 Aa.hh. Cruz De Motupe"},{"zona":"LIMA ESTE","sede":"Sjl- Las Flores","dir":"Av. Canto Grande N°. 2570 - Urb. Ganimedes","ref":"A 3 Cdras. De Plaza Vea","tamano":"Micro","pro":false,"queryMaps":"Shalom Sjl- Las Flores, Av. Canto Grande N°. 2570 - Urb. Ganimedes"},{"zona":"LIMA ESTE","sede":"Sjl-av.proceres","dir":"Av. Próceres De La Independencia Nro. 1295 - 1299","ref":"Al Costado Del Banco De La Nación De Av. Los Tusilagos Oeste","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Sjl-av.proceres, Av. Próceres De La Independencia Nro. 1295 - 1299"},{"zona":"LIMA ESTE","sede":"Canto Grande","dir":"Calle San Martin Con Av. Comercial Norte 189 - San Juan De Lurigancho","ref":"A 1/2 Cuadra De La Av 6 De Canto Grande - Al Costado Del Play Park (parque Bolognesi)","tamano":"Micro","pro":false,"queryMaps":"Shalom Canto Grande, Calle San Martin Con Av. Comercial Norte 189 - San Juan De Lurigancho"},{"zona":"LIMA ESTE","sede":"Los Pinos","dir":"Mz. B1 Lt. 25 Urbanización Los Pinos San Juan De Lurigancho","ref":"Av. Fernando Wiesse - Cerca A La Estación San Martín","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Los Pinos, Mz. B1 Lt. 25 Urbanización Los Pinos San Juan De Lurigancho"},{"zona":"LIMA ESTE","sede":"Bayovar","dir":"Av. Fernando Wiesse Mz. E8. Lote 38b, Mariscal Cáceres Bayovar - San Juan De Lurigancho - Lima","ref":"Auxiliar Próceres De La Independencia, Al Frente De La Universidad San Marcos – Agroindustrial","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Bayovar, Av. Fernando Wiesse Mz. E8. Lote 38b, Mariscal Cáceres Bayovar - San Juan De Lurigancho - Lima"},{"zona":"LIMA ESTE","sede":"Campoy","dir":"Av. Malecón Checa Mz. B Lt. 7, Urb. Campoy, San Juan De Lurigancho","ref":"A 1 Cdra. Del Cruce De Av. Malecón Checa Con Av. San Martín","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Campoy, Av. Malecón Checa Mz. B Lt. 7, Urb. Campoy, San Juan De Lurigancho"},{"zona":"LIMA ESTE","sede":"Av. Del Mercado","dir":"Programa Ciudad Mrcal. Caceres, Sector Iii Mz. Q8 Lt. 11 San Juan De Lurigancho - Lima","ref":"A Media Cdra. Del Cruce De Av. Del Mercado Con Av. Ampliacion Oeste","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Del Mercado, Programa Ciudad Mrcal. Caceres, Sector Iii Mz. Q8 Lt. 11 San Juan De Lurigancho - Lima"},{"zona":"LIMA ESTE","sede":"Jr Chinchaysuyo Cdra 4","dir":"Jr. Chinchaysuyo 468 Zarate, San Juan De Lurigancho - Lima","ref":"A 1 Cdra. De Tiendas 3 A","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Jr Chinchaysuyo Cdra 4, Jr. Chinchaysuyo 468 Zarate, San Juan De Lurigancho - Lima"},{"zona":"LIMA ESTE","sede":"Av Central Sjl","dir":"Av. Central Mz R9 Lote 3 Programa Ciudad Mrcal. Caceres, Sector Ii, Barrio 3, Grupo Residencial R - San Juan De Lurigancho","ref":"En Medio Del Cruce Con Las Av. El Muro Y Ampliacion Este","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Central Sjl, Av. Central Mz R9 Lote 3 Programa Ciudad Mrcal. Caceres, Sector Ii, Barrio 3, Grupo Residencial R - San Juan De Lurigancho"},{"zona":"LIMA ESTE","sede":"Av. Santa Rosa Cruce Av. El Sol","dir":"Av. Santa Rosa De Lima Mz. D Lt. 4 - Aahh 2 De Setiembre - San Juan De Lurigancho","ref":"A Tres Cdras. Del Cruce Con Av. El Sol","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Santa Rosa Cruce Av. El Sol, Av. Santa Rosa De Lima Mz. D Lt. 4 - Aahh 2 De Setiembre - San Juan De Lurigancho"},{"zona":"LIMA ESTE","sede":"Av Malecon Checa Cdra. 1","dir":"Av. Malecón Miguel Checa Eguiguren N° 167 Y 169 De La Urb. Zárate, Sjl - Lima","ref":"Esquina Con Av. Gran Chimú","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av Malecon Checa Cdra. 1, Av. Malecón Miguel Checa Eguiguren N° 167 Y 169 De La Urb. Zárate, Sjl - Lima"},{"zona":"LIMA ESTE","sede":"Av Circunvalacion Sjl","dir":"Av. Circunvalación mz. B-5 Lt. 20 Aa. Hh. sargento Fernando Lores Tenazoa Comuna 20, san Juan De Lurigancho - Lima","ref":"A Dos Cdras. Del Colegio Ramiro Priale","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av Circunvalacion Sjl, Av. Circunvalación mz. B-5 Lt. 20 Aa. Hh. sargento Fernando Lores Tenazoa Comuna 20, san Juan De Lurigancho - Lima"},{"zona":"LIMA SUR","sede":"Atocongo","dir":"Av. De Los Héroes N° 228 - San Juan De Miraflores - (estación Atocongo)","ref":"","tamano":"Micro","pro":false,"queryMaps":"Shalom Atocongo, Av. De Los Héroes N° 228 - San Juan De Miraflores - (estación Atocongo)"},{"zona":"LIMA SUR","sede":"Maria Auxiliadora","dir":"Av. Los Héroes 1140 - Sjm","ref":"Una Cdra. Antes Del Hospital María Auxiliadora","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Maria Auxiliadora, Av. Los Héroes 1140 - Sjm"},{"zona":"LIMA CENTRO","sede":"Av. Canevaro","dir":"Av. Canevaro 336 - A","ref":"A 2 Cuadras De La Av. Vargas Machuga Y A Una Cuadra De La Fiscalía Provincial Penal De S.j.m.","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Canevaro, Av. Canevaro 336 - A"},{"zona":"LIMA SUR","sede":"Av Miguel Grau Pamplona Alta","dir":"Av. Almirante Miguel Grau Mz. Y3 Lt. 29,pamplona Alta - San Juan De Miraflores - Lima","ref":"A Media Cdra. Del Mercado Ollantay Pamplonaalta","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av Miguel Grau Pamplona Alta, Av. Almirante Miguel Grau Mz. Y3 Lt. 29,pamplona Alta - San Juan De Miraflores - Lima"},{"zona":"LIMA SUR","sede":"Av San Juan Pamplona Alta","dir":"Av. San Juan Mz. 24 Lt. 1, Sect. Nuevo Horizonte, Pp. Jj Pamplona Alta - San Juan De Miraflores","ref":"A 3 Cdras. Del Cruce Con Av. Salvador Allende","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av San Juan Pamplona Alta, Av. San Juan Mz. 24 Lt. 1, Sect. Nuevo Horizonte, Pp. Jj Pamplona Alta - San Juan De Miraflores"},{"zona":"LIMA SUR","sede":"Av Los Precursores / Las Americas","dir":"Av. Los Precursores Mz. B Lt. 17 Aa.hh El Inti, San Juan De Miraflores - Lima - Lima","ref":"A 1 Cdra. Del Cruce Con Av. Los Próceres","tamano":"Micro","pro":false,"queryMaps":"Shalom Av Los Precursores / Las Americas, Av. Los Precursores Mz. B Lt. 17 Aa.hh El Inti, San Juan De Miraflores - Lima - Lima"},{"zona":"LIMA NORTE","sede":"Fiori","dir":"Av. Miguel Angel N° 235 - Urb. Fiori 4ta Etapa Mz. N-1 Lt. 04 U.i N°6, San Martín De Porres - Lima","ref":"A 1 Cdra. Del Cruce Con Av. Marco Polo","tamano":"Mediana","pro":false,"queryMaps":"Shalom Fiori, Av. Miguel Angel N° 235 - Urb. Fiori 4ta Etapa Mz. N-1 Lt. 04 U.i N°6, San Martín De Porres - Lima"},{"zona":"CALLAO","sede":"Av. Canta Callao Con Alisos","dir":"Av. Canta Callao, Mz. A Lt. 3 Urb. Arizona - 2da Etapa","ref":"","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Canta Callao Con Alisos, Av. Canta Callao, Mz. A Lt. 3 Urb. Arizona - 2da Etapa"},{"zona":"CALLAO","sede":"Smp Av Bertello","dir":"Av. Alejandro Bertello Bollati Mz. H Lt. 2-a - Asoc. De Viv. San Remo Ii Etapa, San Martín De Porres - Lima - Lima","ref":"A Media Cdra. Del Cruce Con Av. Canta Callao","tamano":"Mediana","pro":false,"queryMaps":"Shalom Smp Av Bertello, Av. Alejandro Bertello Bollati Mz. H Lt. 2-a - Asoc. De Viv. San Remo Ii Etapa, San Martín De Porres - Lima - Lima"},{"zona":"LIMA ESTE","sede":"Smp-av. Proceres","dir":"Av. Próceres N° 588 Urb. Covicem","ref":"A 2 Cdras. De Tomás Valle","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Smp-av. Proceres, Av. Próceres N° 588 Urb. Covicem"},{"zona":"LIMA NORTE","sede":"Av. Peru 15","dir":"Av. Perú 1589, San Martin De Porres - Lima.","ref":"A Dos Cuadras Del Cruce Con La Av. Canadá.","tamano":"Micro","pro":false,"queryMaps":"Shalom Av. Peru 15, Av. Perú 1589, San Martin De Porres - Lima."},{"zona":"CALLAO","sede":"Av. Lima Cdra 38","dir":"Av. Lima 3899 - Smp","ref":"A 3 Cdras. Del Tottus De Quilca Con Av. Lima","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Lima Cdra 38, Av. Lima 3899 - Smp"},{"zona":"LIMA NORTE","sede":"Av. Carlos Izaguirre Cuadra 23","dir":"Av. Carlos Izaguirre Sub Lt. 8, Mz. C - Asoc. De Viv. Los Nisperos","ref":"Entre Av. 12 De Octubre Y Av. Santa Rosa","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Carlos Izaguirre Cuadra 23, Av. Carlos Izaguirre Sub Lt. 8, Mz. C - Asoc. De Viv. Los Nisperos"},{"zona":"LIMA NORTE","sede":"Av. Gerardo Unger Cdra 64","dir":"Av. Gerardo Unger 6475, Urb. Santa Luisa, 1ra Etapa, S.m.p.","ref":"Esquina Con Av. 22 De Agosto, Límite Con Comas / A Una Cdra. Y Media De La Comisaria Santa Luzmila","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Gerardo Unger Cdra 64, Av. Gerardo Unger 6475, Urb. Santa Luisa, 1ra Etapa, S.m.p."},{"zona":"LIMA NORTE","sede":"Germán Aguirre","dir":"Av. German Aguirre Ugarte 649 Urb. San German - San Martin De Porres","ref":"A La Altura De La Cuadra 6 De La Av. German Aguirre Y A 3 Cuadras De Av. Tomas Valle","tamano":"Micro","pro":false,"queryMaps":"Shalom Germán Aguirre, Av. German Aguirre Ugarte 649 Urb. San German - San Martin De Porres"},{"zona":"LIMA ESTE","sede":"Av Jose Granda Cdra 38","dir":"Av. José Granda 3826 De La Urb. Condevilla Señor Y Valdivieso Mz. M7 Lt 20, 2 Etapa, 2 Sector - S.m.p.","ref":"Entre Av. Condevilla Y Av. Los Próceres","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Jose Granda Cdra 38, Av. José Granda 3826 De La Urb. Condevilla Señor Y Valdivieso Mz. M7 Lt 20, 2 Etapa, 2 Sector - S.m.p."},{"zona":"LIMA NORTE","sede":"Av. Dominicos Cdra 14","dir":"Av. Los Dominicos 1460 - Urb. Los Cipreses Mz. Z Lt. 4 - San Martín De Porres","ref":"A Una Cdra. Del Cruce Con Av. Santa Rosa Al Lado Del Mercado Los Cipreses","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av. Dominicos Cdra 14, Av. Los Dominicos 1460 - Urb. Los Cipreses Mz. Z Lt. 4 - San Martín De Porres"},{"zona":"LIMA NORTE","sede":"Av Jose Granda Cdra. 25","dir":"Av. Jose Granda 2546 - San Martin De Porres -lima - Lima","ref":"A Una Cdra. Del Óvalo Jose Granda Y Av. Universitaria","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Jose Granda Cdra. 25, Av. Jose Granda 2546 - San Martin De Porres -lima - Lima"},{"zona":"CALLAO","sede":"Av. Canta Callao Con Izaguirre","dir":"Av. Canta Callao Mz. A Lt. 3 Asoc. Brisas Santa Rosa 1ra Etapa","ref":"A Media Cdra. Del Colegio Amistad y/o A Cuatro Cdras. De La av. Carlos Izaguirre","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Canta Callao Con Izaguirre, Av. Canta Callao Mz. A Lt. 3 Asoc. Brisas Santa Rosa 1ra Etapa"},{"zona":"LIMA NORTE","sede":"Av. Universitaria Cdra. 16","dir":"Av. Universitaria 1619 - urb. Maria Gracia De Antares Mz. B lt. 25 – San Martin De Porres - Lima","ref":"Frente Al Plaza Vea De Universitaria Con Tomas Valle","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Universitaria Cdra. 16, Av. Universitaria 1619 - urb. Maria Gracia De Antares Mz. B lt. 25 – San Martin De Porres - Lima"},{"zona":"LIMA NORTE","sede":"Av Central Smp","dir":"Av. Central Mz. A Lt. 07, Urb. Programa De Vivienda Lucerito De Naranjal, San Martín De Porres - Lima - Lima","ref":"A 5 Cdras. Del Cruce Con Av. Tantamayo","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Central Smp, Av. Central Mz. A Lt. 07, Urb. Programa De Vivienda Lucerito De Naranjal, San Martín De Porres - Lima - Lima"},{"zona":"LIMA NORTE","sede":"Av Universitaria Con Izaguirre","dir":"Av. Universitaria mz. D Lt. 01 asociación De Vivienda San Juan De dios, San Martín De Porres - Lima - Lima","ref":"a 1 cdra. Del Cruce Con Av. Carlos Izaguirre","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Universitaria Con Izaguirre, Av. Universitaria mz. D Lt. 01 asociación De Vivienda San Juan De dios, San Martín De Porres - Lima - Lima"},{"zona":"LIMA NORTE","sede":"Smp Av Pacasmayo","dir":"Av. Pacasmayo Mz. A Lt. 03 – Urb. Santa Fe De Naranjal, San Martín De Porres - Lima - Lima","ref":"a 3 cdras. Del Cruce Con Av. El Sol De Naranjal","tamano":"Terminal","pro":false,"queryMaps":"Shalom Smp Av Pacasmayo, Av. Pacasmayo Mz. A Lt. 03 – Urb. Santa Fe De Naranjal, San Martín De Porres - Lima - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Av. Huarochirí","dir":"Av. Huarochirí Mz. E1 Lt. 03 - Urb. Los Cedros Santa Anita","ref":"Cruce De Av. Huarochirí Con Av. Santa Ana","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av. Huarochirí, Av. Huarochirí Mz. E1 Lt. 03 - Urb. Los Cedros Santa Anita"},{"zona":"LIMA ESTE","sede":"Av Santa Rosa - Sta Anita","dir":"Av. Santa Rosa #147 – Urb. Santa Anita Mz. B1 Lt. 08 Unidad Inmobiliaria N° 1 - Santa Anita - Lima","ref":"A Una Cdra. De La Carretera Central","tamano":"Mediana","pro":false,"queryMaps":"Shalom Av Santa Rosa - Sta Anita, Av. Santa Rosa #147 – Urb. Santa Anita Mz. B1 Lt. 08 Unidad Inmobiliaria N° 1 - Santa Anita - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Av Huarochiri Envios","dir":"Av. Huarochiri Mz. D8 Lt. 13, Urb. Los Cedros, Santa Anita - Lima","ref":"A Media Cdra. Del Cruce Con Av. Santa Rosa","tamano":"Solo Envíos","pro":false,"queryMaps":"Shalom Av Huarochiri Envios, Av. Huarochiri Mz. D8 Lt. 13, Urb. Los Cedros, Santa Anita - Lima"},{"zona":"LIMA ESTE","sede":"Urb Universal","dir":"Jr. Cesar Vallejo 302 Mz. B1 Lt. 02 Urb Universal, Santa Anita- Lima-lima","ref":"A 1 Cdra. Del Cruce Con Av. Tupac Amaru","tamano":"Micro","pro":false,"queryMaps":"Shalom Urb Universal, Jr. Cesar Vallejo 302 Mz. B1 Lt. 02 Urb Universal, Santa Anita- Lima-lima"},{"zona":"LIMA NORTE","sede":"Santa Rosa","dir":"Mz. L 23 Urb. Coovitiomar, - Santa Rosa - Lima","ref":"Cruce De Ingreso A Santa Rosa Y/o Al Costado De Imagen De Santa Rosa","tamano":"Mediana","pro":false,"queryMaps":"Shalom Santa Rosa, Mz. L 23 Urb. Coovitiomar, - Santa Rosa - Lima"},{"zona":"LIMA CENTRO","sede":"Higuereta","dir":"Calle Barlovento N° 134","ref":"A 3 Cdras De Polvos Rosados, Cerca Al Óvalo Higuereta, Surco","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Higuereta, Calle Barlovento N° 134"},{"zona":"LIMA SUR","sede":"Surco Mateo Pumacahua","dir":"Av. San Juan Mz A Lote 01 Mateo Pumacahua - Surco","ref":"A 2 Cuadras De La Av. Tupac Amaru Entre El Límite De Chorrillos Y Surco","tamano":"Micro","pro":false,"queryMaps":"Shalom Surco Mateo Pumacahua, Av. San Juan Mz A Lote 01 Mateo Pumacahua - Surco"},{"zona":"LIMA CENTRO","sede":"Av Tomas Marsano - La Bolichera","dir":"Av. Santiago De Surco Nº 4348, Urbanización La Virreyna, Santiago De Surco - Lima","ref":"Al Lado De Inteci Sede Surco","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av Tomas Marsano - La Bolichera, Av. Santiago De Surco Nº 4348, Urbanización La Virreyna, Santiago De Surco - Lima"},{"zona":"LIMA CENTRO","sede":"Rep. De Panama","dir":"Av República De Panamá N° 5115","ref":"Costado Del Grifo Repsol.","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Rep. De Panama, Av República De Panamá N° 5115"},{"zona":"LIMA ESTE","sede":"Av. Principal","dir":"Lt. 12 Mz. G, Av. Principal 995 (ex Av. Uno) Urb. Los Sauces 2da Etapa, Surquillo","ref":"Cruce Con A. Manuel Villarán","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av. Principal, Lt. 12 Mz. G, Av. Principal 995 (ex Av. Uno) Urb. Los Sauces 2da Etapa, Surquillo"},{"zona":"LIMA CENTRO","sede":"Av. Cesar Vallejo","dir":"Av. Cesar Vallejo, Mz. F Lt. 1 - Sect. 2","ref":"Frente A Essalud, Al Costado Del Mercado Villa Sur","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av. Cesar Vallejo, Av. Cesar Vallejo, Mz. F Lt. 1 - Sect. 2"},{"zona":"LIMA SUR","sede":"Av. Pastor Sevilla","dir":"Mz. B Lt. 3 Barrio 3 Sector 2 - 4ta Etapa - Ves","ref":"Por El Óvalo Cerro Lomas, Frente Al Colegio Virgen Del Rosario","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Pastor Sevilla, Mz. B Lt. 3 Barrio 3 Sector 2 - 4ta Etapa - Ves"},{"zona":"LIMA SUR","sede":"Óvalo Mariátegui","dir":"Av. Pastor Sevilla Sect. 6 - Gp 7 - Mz. A - Lote 05 - V.e.s.","ref":"A 2 Cuadras Del Óvalo Mariátegui Con 3 De Octubre","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Óvalo Mariátegui, Av. Pastor Sevilla Sect. 6 - Gp 7 - Mz. A - Lote 05 - V.e.s."},{"zona":"LIMA SUR","sede":"01 De Mayo","dir":"Av. 01de Mayo 1 Sect Gp 23 - A Mz N Lote 13 - V.e.s.","ref":"Av. Pastor Sevilla Con Av. 1 De Mayo A 2 Cuadras Del Hospital De La Solidaridad Por La Ruta C","tamano":"Micro","pro":false,"queryMaps":"Shalom 01 De Mayo, Av. 01de Mayo 1 Sect Gp 23 - A Mz N Lote 13 - V.e.s."},{"zona":"LIMA SUR","sede":"Av Revolución","dir":"Av. Revolución Mz. J Lt. 19, sector Tercero, Grupo Residencial 9, pueblo Joven Villa El Salvador, Villa El Salvador - Lima - Lima","ref":"Cerca Al Cruce Con Av. Jose Carlos Mariategui","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Revolución, Av. Revolución Mz. J Lt. 19, sector Tercero, Grupo Residencial 9, pueblo Joven Villa El Salvador, Villa El Salvador - Lima - Lima"},{"zona":"LIMA SUR","sede":"Las Conchitas","dir":"Av. Pachacutec 6779, Mz. N, Lt. 20, Villa Maria Del Triunfo -","ref":"A Una Cdra. Del Grifo Repsol Las Conchitas","tamano":"Grande / Co","pro":false,"queryMaps":"Shalom Las Conchitas, Av. Pachacutec 6779, Mz. N, Lt. 20, Villa Maria Del Triunfo -"},{"zona":"LIMA CENTRO","sede":"Pesquero","dir":"Av. Pachacutec N° 3548","ref":"Frente A Real Plaza, A 1 Cdra. De Mayorsa","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Pesquero, Av. Pachacutec N° 3548"},{"zona":"LIMA SUR","sede":"Av. Lima - Vmt","dir":"Av. Lima 2208 José Gálvez- Villa María Del Triunfo","ref":"A Dos Cdras. De La Curva José Gálvez","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Av. Lima - Vmt, Av. Lima 2208 José Gálvez- Villa María Del Triunfo"},{"zona":"LIMA SUR","sede":"Av. Villa Maria","dir":"Av Villa Maria Mz. G12 Lt. 9 - B Ps 1 Sect. Villa Maria Del Triunfo","ref":"Av. Villa Maria A 2 Cuadras De La Municipalidad De Vmt Y Al Costado De Essalud","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av. Villa Maria, Av Villa Maria Mz. G12 Lt. 9 - B Ps 1 Sect. Villa Maria Del Triunfo"},{"zona":"LIMA SUR","sede":"Nueva Esperanza Vmt","dir":"Av. 26 De Noviembre, 1728b - 1728c Mz. 90 Sub Lote. 19b Pueblo joven Nueva Esperanza, Villa Maria Del Triunfo - Lima","ref":"A 3 Cdras. Del Mercado Virgen De Lourdes","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Nueva Esperanza Vmt, Av. 26 De Noviembre, 1728b - 1728c Mz. 90 Sub Lote. 19b Pueblo joven Nueva Esperanza, Villa Maria Del Triunfo - Lima"},{"zona":"LIMA SUR","sede":"La Tablada Zona Nueva","dir":"Av. Pachacútec N° 4465, Mz. 36, Lt. 18 Zona Nueva Esperanza - P.j. César Vallejo - Villa María Del Triunfo - Lima - Lima","ref":"Al Frente Del Cruce Con Av. 01 De Mayo","tamano":"Pequeña","pro":false,"queryMaps":"Shalom La Tablada Zona Nueva, Av. Pachacútec N° 4465, Mz. 36, Lt. 18 Zona Nueva Esperanza - P.j. César Vallejo - Villa María Del Triunfo - Lima - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Barranca","dir":"Jr. Andres Reyes Buitron 416. Barranca - Barranca – Lima","ref":"A 2 Cdrs. Del Parque El Olvivar / A Mtrs. De La Casa Del Maestro","tamano":"Mediana","pro":false,"queryMaps":"Shalom Barranca, Jr. Andres Reyes Buitron 416. Barranca - Barranca – Lima"},{"zona":"LIMA PROVINCIAS","sede":"Paramonga","dir":"Av. Central N° 305 Mz. N1 Lt. 17","ref":"Urb. Miguel Grau","tamano":"Mediana","pro":false,"queryMaps":"Shalom Paramonga, Av. Central N° 305 Mz. N1 Lt. 17"},{"zona":"LIMA PROVINCIAS","sede":"Supe","dir":"Av. Francisco Vidal 1120, Supe - Barranca - Lima","ref":"Al Costado De Lubricentro Ciriaco Y Media Cdra. De La Cruz Misionera","tamano":"Mediana","pro":false,"queryMaps":"Shalom Supe, Av. Francisco Vidal 1120, Supe - Barranca - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Cañete San Vicente","dir":"Aa.hh. Víctor Andrés Belaunde Mz. B Lt. 12, San Vicente De Cañete - Cañete - Lima","ref":"","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Cañete San Vicente, Aa.hh. Víctor Andrés Belaunde Mz. B Lt. 12, San Vicente De Cañete - Cañete - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Ant Panam Sur Cdra 11","dir":"Antigua Panamericana Sur Cdra. 11 Mz. 46, Lt. 08. Chilca - Cañete - Lima","ref":"A Media Cdra. Del Hotel El Pacífico","tamano":"Mediana","pro":false,"queryMaps":"Shalom Ant Panam Sur Cdra 11, Antigua Panamericana Sur Cdra. 11 Mz. 46, Lt. 08. Chilca - Cañete - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Cañete Imperial","dir":"Jr. Augusto B. Leguía N.º 457, Mz E, Centro Poblado Imperial, Imperial - Cañete - Lima","ref":"Cevichería Brisas Del mar","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Cañete Imperial, Jr. Augusto B. Leguía N.º 457, Mz E, Centro Poblado Imperial, Imperial - Cañete - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Mala","dir":"Av. Marchand # 250, Distrito De Mala .","ref":"A Unas Casas Frente A La Distribuidora Primax Gas","tamano":"Mediana","pro":false,"queryMaps":"Shalom Mala, Av. Marchand # 250, Distrito De Mala ."},{"zona":"LIMA PROVINCIAS","sede":"Nuevo Imperial Co","dir":"Fundo Santa Adela, Mz. A, Lotes 8 Y 9 – Carretera Cañete A Yauyos Nuevo Imperial - Cañete - Lima","ref":"Al Costado Del Restaurant la Ruta Brava","tamano":"Grande / Co","pro":false,"queryMaps":"Shalom Nuevo Imperial Co, Fundo Santa Adela, Mz. A, Lotes 8 Y 9 – Carretera Cañete A Yauyos Nuevo Imperial - Cañete - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Huaral","dir":"Habilitación Urbana Fundo Esquivel P-21, Mz. C, Lt. 5, 6, 8 Y 9 De La Urb. Resid. El Olivar, Con Int. En Av. Chancay","ref":"A 1 M. Del Estadio Unión Huaral, A 3 Cdras. De Los 3 Arcos Ingreso A huaral","tamano":"Grande / Co","pro":false,"queryMaps":"Shalom Huaral, Habilitación Urbana Fundo Esquivel P-21, Mz. C, Lt. 5, 6, 8 Y 9 De La Urb. Resid. El Olivar, Con Int. En Av. Chancay"},{"zona":"LIMA PROVINCIAS","sede":"Chancay","dir":"Prolongación San Martín N°403 Chancay -","ref":"A Una Cdra. De La Av. Panamericana Norte","tamano":"Mediana","pro":false,"queryMaps":"Shalom Chancay, Prolongación San Martín N°403 Chancay -"},{"zona":"LIMA PROVINCIAS","sede":"Jicamarca","dir":"Av. Sinchi Roca Mz. P Lt. 16a P Lote 16a, Aahh Las Praderas De Jicamarca – Sector El Cercado – Anexo 22 Jicamarca – Huarochiri","ref":"Cerca Al Arco Porton De Jicamarca","tamano":"Grande / Co","pro":false,"queryMaps":"Shalom Jicamarca, Av. Sinchi Roca Mz. P Lt. 16a P Lote 16a, Aahh Las Praderas De Jicamarca – Sector El Cercado – Anexo 22 Jicamarca – Huarochiri"},{"zona":"LIMA PROVINCIAS","sede":"Salaverry Huacho Co","dir":"Prolongación Salaverry N° 764 Huacho -","ref":"Cruce Con La Av La Paz","tamano":"Grande / Co","pro":false,"queryMaps":"Shalom Salaverry Huacho Co, Prolongación Salaverry N° 764 Huacho -"},{"zona":"LIMA PROVINCIAS","sede":"Huacho Av Indacochea","dir":"Av. Mercedes Indacochea 1276 Huacho - Huaura - Lima","ref":"Intersección Con Pedro Ruiz Gallo, A 2 Cdras. De La Universidad Nacional José Faustino Sánchez Carrión","tamano":"Micro","pro":false,"queryMaps":"Shalom Huacho Av Indacochea, Av. Mercedes Indacochea 1276 Huacho - Huaura - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Huaura","dir":"Av. Las Malvinas Mz. C Lote 16 Urb. El Rosario Sur Huaura","ref":"A Espaldas De La Plaza De Armas, A 1 Cdra. De La Calle Los Alamos","tamano":"Micro","pro":false,"queryMaps":"Shalom Huaura, Av. Las Malvinas Mz. C Lote 16 Urb. El Rosario Sur Huaura"},{"zona":"LIMA PROVINCIAS","sede":"Sayan","dir":"Calle Naranjo N° 211.sayan - Huaura - Lima","ref":"A Media Cdra. De La Plaza De Armas Y De La Municipalidad","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Sayan, Calle Naranjo N° 211.sayan - Huaura - Lima"},{"zona":"LIMA PROVINCIAS","sede":"Churín","dir":"Av. Vía De Evitamiento N° N/s Churín - Oyón - Lima","ref":"a Media Cdra. De La Plaza De Armas Y De La Municipalidad","tamano":"Terminal","pro":false,"queryMaps":"Shalom Churín, Av. Vía De Evitamiento N° N/s Churín - Oyón - Lima"},{"zona":"CALLAO","sede":"Callao Faucett","dir":"Av. Elmer Faucett N° 492","ref":"","tamano":"Mediana","pro":false,"queryMaps":"Shalom Callao Faucett, Av. Elmer Faucett N° 492"},{"zona":"CALLAO","sede":"Av Quilca","dir":"Unidad Inmobiliaria N° 1, Av. Quilca Mz. G Sub Lt. 11c, Urb. Aeropuerto – Segundo Sector - Callao","ref":"Cruce Con Calle 1, Frente A La Iglesia De Testigos De Jehová","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Quilca, Unidad Inmobiliaria N° 1, Av. Quilca Mz. G Sub Lt. 11c, Urb. Aeropuerto – Segundo Sector - Callao"},{"zona":"CALLAO","sede":"Av Bertello Callao","dir":"Av. Alejandro Bertello Bollati mz. B Lt. 20 Y 21 – Urb. Progresiva Bahía Blanca – Callao - Callao - Callao","ref":"Frente Al Mercado Costa Azul","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Av Bertello Callao, Av. Alejandro Bertello Bollati mz. B Lt. 20 Y 21 – Urb. Progresiva Bahía Blanca – Callao - Callao - Callao"},{"zona":"CALLAO","sede":"Av Saenz Peña","dir":"Av. Saenz Peña N° 414 - 416 - Callao - Callao","ref":"Cruce Con Av. Marco Polo","tamano":"Micro","pro":false,"queryMaps":"Shalom Av Saenz Peña, Av. Saenz Peña N° 414 - 416 - Callao - Callao"},{"zona":"CALLAO","sede":"Bellavista Callao","dir":"Av. Elmer Faucett 1641 - Urb. Jardines Virú Mz. B Lt 46, Bellavista - Callao","ref":"A 2 Cuadras Del Cruce De Av. Faucett Con Av. Venezuela","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Bellavista Callao, Av. Elmer Faucett 1641 - Urb. Jardines Virú Mz. B Lt 46, Bellavista - Callao"},{"zona":"CALLAO","sede":"Ovalo La Perla","dir":"Av. La Marina 530, Urb. Benjamin Doigg Lossio, La Perla, Callao","ref":"a 3 Cuadras Del Óvalo De La Perla","tamano":"Mini-micro","pro":false,"queryMaps":"Shalom Ovalo La Perla, Av. La Marina 530, Urb. Benjamin Doigg Lossio, La Perla, Callao"},{"zona":"CALLAO","sede":"Parad. Los Licenciados","dir":"Calle 19, Mz. J Lt. 26 Zn - Urb. Coop. De La Marina","ref":"Al Costado De Lubricentro Pablito Romero","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Parad. Los Licenciados, Calle 19, Mz. J Lt. 26 Zn - Urb. Coop. De La Marina"},{"zona":"CALLAO","sede":"Pachacutec Pdro Chinitas","dir":"Av. 225 Mz. H Sub Lt. T. 11 - Asoc Proy. Esp. Ciudad Pachacutec","ref":"A 1 Cdra. Del Cruce Con Av. Los Proyectistas, Ventanilla - Lima - Lima","tamano":"Mediana","pro":false,"queryMaps":"Shalom Pachacutec Pdro Chinitas, Av. 225 Mz. H Sub Lt. T. 11 - Asoc Proy. Esp. Ciudad Pachacutec"},{"zona":"CALLAO","sede":"Pachacutec Pdro Vc","dir":"Av. 225 Mz F Lote 2 Sector A Grupo Residencial A2 - Proyecto piloto Nuevo Pachacutec, Ventanilla - Callao - Callao","ref":"Frente Al Centro De Salud 3 De Febrero","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Pachacutec Pdro Vc, Av. 225 Mz F Lote 2 Sector A Grupo Residencial A2 - Proyecto piloto Nuevo Pachacutec, Ventanilla - Callao - Callao"},{"zona":"CALLAO","sede":"Pachacutec Av 150","dir":"Av. 150 Izquierda Mz. W2 Lt. 01 Proyecto Piloto Nuevo pachacutec, Ventanilla - Callao - Callao","ref":"A 1 Cdra. Del Cruce Av. Camino Del Inca","tamano":"Mediana","pro":false,"queryMaps":"Shalom Pachacutec Av 150, Av. 150 Izquierda Mz. W2 Lt. 01 Proyecto Piloto Nuevo pachacutec, Ventanilla - Callao - Callao"},{"zona":"CALLAO","sede":"Mi Peru","dir":"V. Victor Raul Haya De La Torre Mz. A Lt. 02 Asentamiento Humano Confraternidad - Iii Sector - Mi peru – Callao - Callao","ref":"Cruce Con Av. Arequipa","tamano":"Pequeña","pro":false,"queryMaps":"Shalom Mi Peru, V. Victor Raul Haya De La Torre Mz. A Lt. 02 Asentamiento Humano Confraternidad - Iii Sector - Mi peru – Callao - Callao"},{"zona":"LIMA SUR","sede":"Megaplaza Chorrillos","dir":"Av. Alameda Sur 5, Chorrillos 15067","ref":"Cruce De Av. Alameda Sur Conav. Alameda San Marcos","tamano":"Punto Pro","pro":true,"queryMaps":"Shalom Megaplaza Chorrillos, Av. Alameda Sur 5, Chorrillos 15067"},{"zona":"LIMA NORTE","sede":"Megaplaza Independencia","dir":"Centro Comercial Mega Plaza Av. Alfredo Mendiola 3698 Lima - Independencia.","ref":"Primer Piso De Mega Plaza / Al Costado Del Estacionamiento De Bicicleta","tamano":"Mega Plaza Independencia","pro":true,"queryMaps":"Shalom Megaplaza Independencia, Centro Comercial Mega Plaza Av. Alfredo Mendiola 3698 Lima - Independencia."},{"zona":"LIMA CENTRO","sede":"Real Plaza Salaverry","dir":"Centro Comercial Real Plaza Salaverry, Av. Gral. Salaverry 2370, Jesús María 15076","ref":"Frente A La Escuela De Postgrado Utp","tamano":"Punto Pro","pro":true,"queryMaps":"Shalom Real Plaza Salaverry, Centro Comercial Real Plaza Salaverry, Av. Gral. Salaverry 2370, Jesús María 15076"},{"zona":"LIMA ESTE","sede":"Parque La Molina","dir":"Av. La Molina 2448, La Molina 15026, La Molina - Lima - Lima","ref":"Estacionamiento Nivel -3","tamano":"Punto Pro","pro":true,"queryMaps":"Shalom Parque La Molina, Av. La Molina 2448, La Molina 15026, La Molina - Lima - Lima"},{"zona":"LIMA CENTRO","sede":"Larcomar","dir":"Malecón De La Reserva 610, Miraflores 15074, Miraflores - Lima - Lima","ref":"Sótano Nivel A","tamano":"Punto Pro","pro":true,"queryMaps":"Shalom Larcomar, Malecón De La Reserva 610, Miraflores 15074, Miraflores - Lima - Lima"}];
 
     let areaFiltroDir = "TODOS";
@@ -834,6 +938,10 @@
         btn.classList.remove('text-red-600');
         btn.classList.add('text-slate-400');
       });
+      document.querySelectorAll('.sidebar-btn').forEach(btn => {
+        btn.classList.remove('bg-red-50', 'text-red-600', 'font-semibold');
+        btn.classList.add('text-slate-600', 'font-medium', 'hover:bg-slate-50');
+      });
 
       const seccion = document.getElementById(`vista-${vista}`);
       if (seccion) seccion.classList.add('active');
@@ -842,6 +950,12 @@
       if (btnActivo) {
         btnActivo.classList.remove('text-slate-400');
         btnActivo.classList.add('text-red-600');
+      }
+
+      const sidebarActivo = document.querySelector(`.sidebar-btn[data-nav="${vista}"]`);
+      if (sidebarActivo) {
+        sidebarActivo.classList.remove('text-slate-600', 'font-medium', 'hover:bg-slate-50');
+        sidebarActivo.classList.add('bg-red-50', 'text-red-600', 'font-semibold');
       }
 
       const titulos = {
@@ -888,7 +1002,7 @@
         if (c.area === "TALLER") badgeColor = "bg-amber-50 text-amber-800 border-amber-200";
 
         html += `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${badgeColor}">${c.areaLabel}</span>
@@ -906,7 +1020,7 @@
         `;
       });
 
-      contenedor.innerHTML = html || '<div class="text-center py-8 text-xs text-slate-400">No se encontraron contactos.</div>';
+      contenedor.innerHTML = html || '<div class="col-span-full text-center py-8 text-xs text-slate-400">No se encontraron contactos.</div>';
     }
 
     function filaBoton(nombre, num, etiqueta, esWa = true) {
@@ -922,8 +1036,8 @@
             <span class="block text-[10px] text-slate-400">${etiqueta}</span>
           </div>
           <div class="flex space-x-1.5">
-            <a href="tel:+51${limpio}" class="bg-red-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold shadow-sm ripple">Llamar</a>
-            ${esWa ? `<a href="https://wa.me/51${limpio}?text=${msg}" target="_blank" class="bg-emerald-500 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold shadow-sm ripple">WhatsApp</a>` : ``}
+            <a href="tel:+51${limpio}" class="bg-red-600 hover:bg-red-700 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold shadow-sm ripple transition">Llamar</a>
+            ${esWa ? `<a href="https://wa.me/51${limpio}?text=${msg}" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold shadow-sm ripple transition">WhatsApp</a>` : ``}
           </div>
         </div>
       `;
@@ -933,12 +1047,11 @@
       areaFiltroDir = area;
       document.querySelectorAll('.tab-dir-btn').forEach(b => {
         b.className = b.getAttribute('data-area') === area
-          ? "tab-dir-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-red-600 text-white shadow font-bold"
-          : "tab-dir-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200 font-semibold";
+          ? "tab-dir-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-red-600 text-white shadow font-bold"
+          : "tab-dir-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200 font-semibold hover:bg-slate-50";
       });
       renderizarDirectorio();
     }
-    function filtrarDirectorio() { renderizarDirectorio(); }
 
     // Renderizar Agencias
     function renderizarAgencias() {
@@ -952,8 +1065,11 @@
         return matchZona && matchQ;
       });
 
+      const countFiltered = document.getElementById('countFiltered');
+      if (countFiltered) countFiltered.innerText = filtradas.length;
+
       if (filtradas.length === 0) {
-        contenedor.innerHTML = '<div class="text-center py-8 text-xs text-slate-400">No se encontraron agencias.</div>';
+        contenedor.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-400">No se encontraron agencias.</div>';
         return;
       }
 
@@ -968,19 +1084,22 @@
 
         const gpsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a.queryMaps)}`;
         html += `
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
-            <div class="flex items-center space-x-1.5">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeStyle}">${a.zona}</span>
-              ${a.pro ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-600 text-white">PUNTO PRO</span>` : ``}${a.tamano ? `<span class="text-[10px] font-semibold text-slate-500">📦 ${a.tamano}</span>` : ``}
+          <div class="bg-white rounded-2xl p-3.5 lg:p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center flex-wrap gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeStyle}">${a.zona}</span>
+                ${a.pro ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-600 text-white">PUNTO PRO</span>` : ``}
+                ${a.tamano ? `<span class="text-[10px] font-semibold text-slate-500">📦 ${a.tamano}</span>` : ``}
+              </div>
+              <h4 class="font-bold text-xs lg:text-sm text-slate-900 mt-1.5">${a.sede}</h4>
+              <p class="text-[11px] lg:text-xs text-slate-600 mt-0.5">📍 ${a.dir}</p>
+              ${a.ref ? `<p class="text-[10px] lg:text-[11px] text-slate-400 mt-0.5">🔍 Ref: ${a.ref}</p>` : ``}
             </div>
-            <h4 class="font-bold text-xs text-slate-900 mt-1.5">${a.sede}</h4>
-            <p class="text-[11px] text-slate-600 mt-0.5">📍 ${a.dir}</p>
-            ${a.ref ? `<p class="text-[10px] text-slate-400 mt-0.5">🔍 Ref: ${a.ref}</p>` : ``}
             <div class="mt-2.5 pt-2 border-t border-slate-100 flex justify-end space-x-2">
-              <a href="${gpsUrl}" target="_blank" class="bg-emerald-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center space-x-1 ripple">
+              <a href="${gpsUrl}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center space-x-1 ripple transition">
                 <span>🗺️ Cómo Llegar (GPS)</span>
               </a>
-              <a href="tel:015007878" class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg ripple">📞 Central</a>
+              <a href="tel:015007878" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg ripple transition">📞 Central</a>
             </div>
           </div>
         `;
@@ -992,12 +1111,11 @@
       zonaFiltroAgencia = zona;
       document.querySelectorAll('.tab-zona-btn').forEach(b => {
         b.className = b.getAttribute('data-zona') === zona
-          ? "tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-blue-600 text-white shadow font-bold"
-          : "tab-zona-btn px-3 py-1 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200 font-semibold";
+          ? "tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-blue-600 text-white shadow font-bold"
+          : "tab-zona-btn px-3 py-1.5 rounded-full transition whitespace-nowrap bg-white text-slate-600 border border-slate-200 font-semibold hover:bg-slate-50";
       });
       renderizarAgencias();
     }
-    function filtrarAgencias() { renderizarAgencias(); }
 
     // Calculadora Cuadre de Caja
     function calcularCuadre() {
@@ -1043,6 +1161,3 @@
   </script>
 </body>
 </html>
-
-
-
